@@ -1,5 +1,5 @@
 -- =====================================================================
--- Bebenou: Premium (one subscription covers the whole family log)
+-- Babynou: Premium (one subscription covers the whole family log)
 --          and entry photos (private Supabase Storage bucket)
 -- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again.
 -- Also included at the end of schema.sql.

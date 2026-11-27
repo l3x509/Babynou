@@ -1,4 +1,4 @@
-# Bebenou Android app
+# Babynou Android app
 
 The Android app is the same web app from the repo root, packaged with [Capacitor](https://capacitorjs.com) 8. Package name: `app.lexcellent.bebenou`.
 
@@ -40,7 +40,7 @@ After pulling new code that adds plugins (like this version), run `npm install` 
 
 ## Icons and splash screen
 
-The source images are in `assets/` (peach tile with the Bebenou mark; light and dark splash). After changing them:
+The source images are in `assets/` (peach tile with the Babynou mark; light and dark splash). After changing them:
 
 ```
 npm run icons        # rebuilds the Android icon and splash files
@@ -72,7 +72,7 @@ Weekend checklist, in order. Details for each Supabase step are in the main READ
 2. **Supabase → Authentication → Emails → SMTP:** connect Resend (or Brevo) with a sender like `hello@lexcellentsolutions.com`. Without it, sign-up confirmation and password reset emails only reach your own team (2 an hour).
 3. **Supabase → Authentication → URL Configuration:** Site URL and Redirect URLs = `https://l3x509.github.io/Baby-App/`.
 4. **Create the privacy@lexcellentsolutions.com mailbox** (or an alias to your inbox). It's the contact on the privacy, terms and deletion pages and in the listing.
-5. **Optional: Ask's personal answers.** Deploy `supabase/functions/ask` and add the `ANTHROPIC_API_KEY` secret (main README, "Ask Bebenou"). Without it, Ask still answers from the built-in guides.
+5. **Optional: Ask's personal answers.** Deploy `supabase/functions/ask` and add the `ANTHROPIC_API_KEY` secret (main README, "Ask Babynou"). Without it, Ask still answers from the built-in guides.
 6. **Optional: Google sign-in.** The button stays hidden while `googleWebClientId` is empty, so this can wait for an update.
 7. **Build:** `npm install`, `npm run sync`, `npm run open`, then Generate Signed App Bundle with your keystore.
 8. **Play Console:** create the app, fill the listing and App content from `store-assets/LISTING.md`, upload to **Internal testing**, install it on your phone, then promote the same build to **Production**.
@@ -83,4 +83,4 @@ Weekend checklist, in order. Details for each Supabase step are in the main READ
 update premium_access set premium = true, note = 'launch family' where premium = false;
 ```
 
-**Name: Bebenou** (package `app.lexcellent.bebenou`). The package name can't change after the first upload; the display name can.
+**Name: Babynou** (babynou.com). The package stays `app.lexcellent.bebenou` (users never see it, and it can't change after the first upload). Code names like `BebenouWidget` and the RevenueCat entitlement `bebenou_premium` stay as they are.

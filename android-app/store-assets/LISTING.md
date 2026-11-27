@@ -1,6 +1,6 @@
-# Google Play listing for Bebenou
+# Google Play listing for Babynou
 
-> **Name: Bebenou.** Before the first upload, have a trademark attorney run a knockout search (US and EU; mention the existing "Bebou: Baby Tracker" app) and register the domain.
+> **Name: Babynou.** Before the first upload, have a trademark attorney run a knockout search (US and EU; mention the existing "Bebou: Baby Tracker" app) and register the domain.
 
 Package name: `app.lexcellent.bebenou` (permanent, can't be changed after the first upload)
 Category: Parenting · Contains ads: No · In-app purchases: No. Version 1 launches with every feature free (`premiumOpen: true` in config.js). Premium comes in a later update.
@@ -15,21 +15,21 @@ Limits: app name 30 characters, short description 80, full description 4,000.
 Graphics in this folder:
 - `play-icon-512.png`: app icon, 512 × 512
 - `feature-graphic.png`: 1024 × 500
-- `screenshots/`: seven captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Milk stash, 3 Logging a bottle, 4 Week view, 5 Trends (dark), 6 Ask Bebenou, 7 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
+- `screenshots/`: seven captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Milk stash, 3 Logging a bottle, 4 Week view, 5 Trends (dark), 6 Ask Babynou, 7 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
 
 ---
 
 ## English (en-US), default
 
 **App name (30):**
-Bebenou: Baby Tracker & Log
+Babynou: Baby Tracker & Log
 
 **Short description (80):**
 Track feeds, diapers, milk and growth. Share live with anyone who helps.
 
 **Full description:**
 
-Bebenou ("our baby") is a baby log for everyone who cares for your little one: a single parent, two parents, grandparents or a sitter. Log a feed, a bottle or a diaper in one tap, see the whole day at a glance, and share it live with anyone you invite.
+Babynou ("our baby") is a baby log for everyone who cares for your little one: a single parent, two parents, grandparents or a sitter. Log a feed, a bottle or a diaper in one tap, see the whole day at a glance, and share it live with anyone you invite.
 
 LOG IN ONE TAP
 • Breastfeeding with a left and right timer, bottles in oz or ml, solids and pumping.
@@ -82,12 +82,12 @@ YOUR DATA, YOUR CALL
 • Save a backup or export a spreadsheet for your pediatrician.
 • Delete your account any time, in the app or on the web.
 
-ASK BEBENOU
+ASK BABYNOU
 • Ask questions like "Is she getting enough milk?" and get answers from trusted pediatric sources.
 • Personal answers look at your baby's recent feeds and diapers.
 • Urgent symptoms always point you to 911 or your pediatrician first.
 
-Bebenou is a log, not medical advice. Nap windows, growth reference lines and fever notes are general information from public sources (Cleveland Clinic, the World Health Organization, the American Academy of Pediatrics, the American Dental Association). Always follow your pediatrician's guidance.
+Babynou is a log, not medical advice. Nap windows, growth reference lines and fever notes are general information from public sources (Cleveland Clinic, the World Health Organization, the American Academy of Pediatrics, the American Dental Association). Always follow your pediatrician's guidance.
 
 ---
 
@@ -104,13 +104,13 @@ Bebenou is a log, not medical advice. Nap windows, growth reference lines and fe
 **Data safety:**
 - Data collected: Personal info → Email address, Name (the family display name; from Google if the parent uses "Continue with Google") · Health and fitness → Health info (the baby's logs) · Photos and videos → Photos (optional: milestone and profile photos the parent adds). None of it is used for ads or analytics.
 - Purpose: App functionality and Account management.
-- Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Bebenou sends the question and a log summary (no names or email) to Anthropic only when a parent asks for a personal answer.
+- Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Babynou sends the question and a log summary (no names or email) to Anthropic only when a parent asks for a personal answer.
 - Encrypted in transit: Yes.
 - Users can request deletion: Yes, in the app and at the account deletion URL above.
 
-**Health apps declaration** (App content → Health apps): Bebenou has health features, including a spit-up log, vitamin D check-off and a developmental milestones checklist. Closest categories: Nutrition and Weight Management (feeding), Sleep Management (sleep), Activity and Fitness (growth measurements), Medication and Treatment Management (medicine log), and health status monitoring (temperature). It doesn't connect to medical devices and isn't a regulated medical device.
+**Health apps declaration** (App content → Health apps): Babynou has health features, including a spit-up log, vitamin D check-off and a developmental milestones checklist. Closest categories: Nutrition and Weight Management (feeding), Sleep Management (sleep), Activity and Fitness (growth measurements), Medication and Treatment Management (medicine log), and health status monitoring (temperature). It doesn't connect to medical devices and isn't a regulated medical device.
 
-**AI-generated content:** Ask Bebenou uses Claude (Anthropic) for personal answers. Every AI answer has a Report button (reasons: wrong or unsafe, not helpful, offensive); reports are saved to the ask_reports table for review. Emergencies (trouble breathing, turning blue, seizure, hard to wake) skip the AI and show "Call 911 now".
+**AI-generated content:** Ask Babynou uses Claude (Anthropic) for personal answers. Every AI answer has a Report button (reasons: wrong or unsafe, not helpful, offensive); reports are saved to the ask_reports table for review. Emergencies (trouble breathing, turning blue, seizure, hard to wake) skip the AI and show "Call 911 now".
 
 **Account deletion:** In-app at Settings → Account → Delete my account; web at the account deletion URL above.
 

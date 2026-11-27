@@ -1,5 +1,5 @@
 -- =====================================================================
--- Bebenou — Supabase schema
+-- Babynou — Supabase schema
 -- Run this once in your Supabase project: SQL Editor → New query → paste → Run.
 -- It is safe to run again; it only creates what's missing and replaces
 -- the functions and access rules.
@@ -237,7 +237,7 @@ end $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
--- ---------- Ask Bebenou: daily limits and reports ----------
+-- ---------- Ask Babynou: daily limits and reports ----------
 create table if not exists public.ask_usage (
   user_id uuid not null references auth.users(id) on delete cascade,
   day     date not null default current_date,
@@ -286,7 +286,7 @@ grant insert on public.ask_reports to authenticated;
 
 
 -- =====================================================================
--- Bebenou: Premium (one subscription covers the whole family log)
+-- Babynou: Premium (one subscription covers the whole family log)
 --          and entry photos (private Supabase Storage bucket)
 -- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again.
 -- Also included at the end of schema.sql.
@@ -345,7 +345,7 @@ create policy photos_delete on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and public.can_write(((storage.foldername(name))[1])::uuid));
 
 -- =====================================================================
--- Bebenou: Premium on/off switch per person
+-- Babynou: Premium on/off switch per person
 -- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again.
 --
 -- How to use it: Table Editor → premium_access. Every account has a row

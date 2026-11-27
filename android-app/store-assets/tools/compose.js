@@ -28,7 +28,7 @@ for(let i=0;i<S.length;i++){ const [img,h,sub,bg,blob,acc]=S[i]; const dark=bg==
  .phone{position:absolute;left:50%;top:640px;transform:translateX(-50%);width:760px;height:1403px;border-radius:78px;background:#1d1716;padding:20px;box-shadow:0 40px 90px rgba(40,20,10,.28)}
  .phone img{width:100%;height:100%;border-radius:60px;object-fit:cover;object-position:top;display:block}
  </style></head><body><div class="c"><div class="blob" style="width:700px;height:700px;right:-260px;top:-280px"></div><div class="blob" style="width:520px;height:520px;left:-240px;top:980px"></div>
- <div class="top"><div class="brand"><i>${MARK('#fff')}</i>Bebenou</div><h1>${h}</h1><p>${sub}</p></div>
+ <div class="top"><div class="brand"><i>${MARK('#fff')}</i>Babynou</div><h1>${h}</h1><p>${sub}</p></div>
  <div class="phone"><img src="data:image/png;base64,${b64(RAW+img)}"></div></div></body></html>`);
  await p.waitForTimeout(150); await p.screenshot({path:`${OUT}screenshots/${i+1}-${img.replace(/^\d-/,'')}`}); }
 // feature graphic 1024x500
@@ -47,7 +47,7 @@ h1{font-family:B;font-size:68px;margin:0;color:#2a1f1c;letter-spacing:-1.5px;lin
 </style></head><body><div class="f">
 <div class="blob" style="width:520px;height:520px;background:#f7b9a2;opacity:.45;right:-120px;top:-210px"></div>
 <div class="blob" style="width:300px;height:300px;background:#ffd8c7;opacity:.7;left:-120px;bottom:-170px"></div>
-<div class="copy"><div class="row"><div class="mark">${MARK('#fff')}</div><h1>Bebenou</h1></div>
+<div class="copy"><div class="row"><div class="mark">${MARK('#fff')}</div><h1>Babynou</h1></div>
 <div class="tag">Every feed, every diaper,<br>everyone in the loop.</div>
 <div class="pills"><span>Feeds</span><span>Diapers</span><span>Milk stash</span><span>Growth</span></div></div>
 <div class="ph" style="right:250px;top:100px;transform:rotate(-6deg)"><img src="data:image/png;base64,${b64(RAW+'3-stash.png')}"></div>

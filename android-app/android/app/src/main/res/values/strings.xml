@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Bebenou</string>
-    <string name="title_activity_main">Bebenou</string>
+    <string name="app_name">Babynou</string>
+    <string name="title_activity_main">Babynou</string>
     <string name="package_name">app.lexcellent.bebenou</string>
     <string name="custom_url_scheme">app.lexcellent.bebenou</string>
     <string name="widget_description">Last feed, diaper and sleep at a glance</string>

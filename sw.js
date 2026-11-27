@@ -1,7 +1,7 @@
-/* Bebenou service worker: lets the app open from the home screen and load
+/* Babynou service worker: lets the app open from the home screen and load
    even with a weak connection. Baby data always comes live from Supabase and
    is never cached here. Bump VERSION when the list of app files changes. */
-const VERSION = 'nestling-v1';
+const VERSION = 'nestling-v2';
 const SHELL = [
   './', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',

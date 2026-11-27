@@ -1,4 +1,4 @@
-// Bebenou Premium — Supabase Edge Function.
+// Babynou Premium — Supabase Edge Function.
 // Deploy from the Supabase dashboard: Edge Functions → Deploy a new function → Via Editor,
 // name it "premium", paste this file, then Deploy.
 // Secrets (Edge Functions → Secrets):
@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
   if (hook && auth === hook) {
     let body: any; try { body = await req.json(); } catch { return json({ error: "Bad request." }, 400); }
     const userId = String(body?.event?.app_user_id || "");
-    if (!/^[0-9a-f-]{36}$/i.test(userId)) return json({ ok: true, skipped: "not a Bebenou user" });
+    if (!/^[0-9a-f-]{36}$/i.test(userId)) return json({ ok: true, skipped: "not a Babynou user" });
     try {
       const until = untilValue(await entitlementFor(userId));
       const db = admin();

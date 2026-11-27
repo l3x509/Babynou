@@ -44,7 +44,7 @@ public class BebenouWidget extends AppWidgetProvider {
         try {
             SharedPreferences sp = ctx.getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
             String raw = sp.getString("bebenou_widget", null);
-            if (raw == null) { v.setTextViewText(R.id.w_name, "Bebenou"); v.setTextViewText(R.id.w_feed, "Open the app to start"); v.setTextViewText(R.id.w_diaper, ""); v.setTextViewText(R.id.w_sleep, ""); return v; }
+            if (raw == null) { v.setTextViewText(R.id.w_name, "Babynou"); v.setTextViewText(R.id.w_feed, "Open the app to start"); v.setTextViewText(R.id.w_diaper, ""); v.setTextViewText(R.id.w_sleep, ""); return v; }
             JSONObject d = new JSONObject(raw);
             v.setTextViewText(R.id.w_name, d.optString("name", "Baby"));
             if (d.optBoolean("locked", false)) {
@@ -61,7 +61,7 @@ public class BebenouWidget extends AppWidgetProvider {
             if (s != null) sl = s.optBoolean("on") ? L.optString("now", "now") + " · " + ago(s.optLong("t"), "").trim() : ago(s.optLong("t"), agoW);
             v.setTextViewText(R.id.w_sleep, L.optString("sleep", "Sleep") + "  " + sl);
         } catch (Exception e) {
-            v.setTextViewText(R.id.w_feed, "Open Bebenou");
+            v.setTextViewText(R.id.w_feed, "Open Babynou");
         }
         return v;
     }

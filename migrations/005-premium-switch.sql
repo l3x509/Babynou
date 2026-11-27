@@ -1,5 +1,5 @@
 -- =====================================================================
--- Bebenou: Premium on/off switch per person
+-- Babynou: Premium on/off switch per person
 -- Run once in Supabase: SQL Editor → New query → paste → Run. Safe to run again.
 --
 -- How to use it: Table Editor → premium_access. Every account has a row

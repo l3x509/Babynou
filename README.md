@@ -1,4 +1,4 @@
-# Bebenou
+# Babynou
 
 A baby tracker for feeds, sleep, diapers, growth, teeth and health, shared live between parents and caregivers. It's one HTML page backed by Supabase.
 
@@ -7,10 +7,10 @@ A baby tracker for feeds, sleep, diapers, growth, teeth and health, shared live 
 | `index.html` | The whole app |
 | `config.js` | Your Supabase keys (the only file you edit) |
 | `schema.sql` | Run once in Supabase to create the tables and access rules |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Let you add Bebenou to your home screen as an app |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Let you add Babynou to your home screen as an app |
 | `privacy.html`, `terms.html`, `delete-account.html` | Privacy policy, terms of use, and the web page for deleting an account (required by Google Play) |
 | `migrations/` | Database changes to run in Supabase after the first setup |
-| `supabase/functions/ask/` | The server code for Ask Bebenou's personal answers |
+| `supabase/functions/ask/` | The server code for Ask Babynou's personal answers |
 | `android-app/` | The Google Play app: the same web app packaged with Capacitor. Build steps in `android-app/README.md` |
 | `README.md` | This setup guide |
 
@@ -45,7 +45,7 @@ Access rules are built in. People only see babies they belong to, and view-only 
 
 ## 3. Turn off email confirmation
 
-Bebenou uses email and password, so no email service is needed. Each parent creates their own account.
+Babynou uses email and password, so no email service is needed. Each parent creates their own account.
 
 1. In Supabase, go to **Authentication → Sign In / Providers → Email**.
 2. Turn **Confirm email** off and click **Save**.
@@ -88,7 +88,7 @@ To remove someone, use **Remove** next to their name in Family.
 
 ## Add it to your home screen
 
-Bebenou installs like an app, opening full screen with its own icon.
+Babynou installs like an app, opening full screen with its own icon.
 
 - **iPhone (Safari):** tap **⋯** next to the address bar, then **Share**, then **Add to Home Screen**. Keep **Open as Web App** on and tap **Add**. On older iPhones, the Share button is at the bottom of the screen.
 - **Android (Chrome):** tap **⋮**, then **Add to Home screen** or **Install app**.
@@ -103,7 +103,7 @@ Entries always come live from Supabase. If you're offline, the app still opens, 
 
 Import skips anything you already have, so running it twice is safe.
 
-## Ask Bebenou (AI answers)
+## Ask Babynou (AI answers)
 
 Common questions are answered from guides built into the app, with no setup. Personal answers that look at your baby's log use Claude through a Supabase Edge Function, so your Anthropic key never reaches the app or this repo.
 
@@ -119,9 +119,9 @@ Reported answers appear in Table Editor → `ask_reports`. Review them now and t
 Accounts use email and password, and Premium belongs to the account, so people must be able to get back in. Supabase's built-in email only sends to members of your Supabase team, so connect your own sender once:
 
 1. **Email sender:** create a free account with an email service such as Resend or Brevo, verify your domain (for example `lexcellentsolutions.com`), and copy its SMTP details.
-2. **Supabase → Authentication → Emails → SMTP Settings:** turn on Custom SMTP and paste the host, port, username and password. Sender: `Bebenou <no-reply@yourdomain>`.
+2. **Supabase → Authentication → Emails → SMTP Settings:** turn on Custom SMTP and paste the host, port, username and password. Sender: `Babynou <no-reply@yourdomain>`.
 3. **Supabase → Authentication → URL Configuration:** set Site URL to `https://l3x509.github.io/Baby-App/` and add the same address under Redirect URLs. It must match `webUrl` in `config.js`.
-4. Optional: in Emails → Templates → Reset Password, change the subject to "Reset your Bebenou password".
+4. Optional: in Emails → Templates → Reset Password, change the subject to "Reset your Babynou password".
 
 The reset link opens the web app, which asks for a new password. The new password then works in the Android app too.
 
@@ -130,7 +130,7 @@ The reset link opens the web app, which asks for a new password. The new passwor
 "Continue with Google" appears on the sign-in screen once `googleWebClientId` is set in `config.js`. On the website it uses Google's sign-in page; in the Android app it uses the phone's Google account picker (no password).
 
 1. **Google Cloud Console** (console.cloud.google.com), one project for everything:
-   - APIs & Services → OAuth consent screen: app name Bebenou, support email, logo, and the privacy policy link (`https://l3x509.github.io/Baby-App/privacy.html`). Scopes: email, profile, openid. Publish the app (move it out of Testing).
+   - APIs & Services → OAuth consent screen: app name Babynou, support email, logo, and the privacy policy link (`https://l3x509.github.io/Baby-App/privacy.html`). Scopes: email, profile, openid. Publish the app (move it out of Testing).
    - Credentials → Create OAuth client ID → **Web application**. Authorized redirect URI: `https://gdjcmrzfdrqqqmveldii.supabase.co/auth/v1/callback`. Copy the client ID and secret.
    - Credentials → Create OAuth client ID → **Android**, package `app.lexcellent.bebenou`, with the SHA-1 of your upload key. Make a second Android client with the SHA-1 from Play Console → Test and release → App integrity → **App signing key certificate**. Without the Play one, Google sign-in fails for people who install from the Play Store.
 2. **Supabase → Authentication → Sign In / Providers → Google:** turn it on. Paste the Web client ID and secret. In **Client IDs**, list the Web client ID and both Android client IDs, separated by commas. Leave "Skip nonce checks" off.
@@ -169,7 +169,7 @@ Subscribing happens in the Android app. On the web, Premium works once someone i
 
 ## Database updates
 
-If you set up Supabase before November 1, 2026, run the migrations you haven't run yet in the SQL Editor, in order: `migrations/002-account-deletion.sql` (account deletion), `migrations/003-ask.sql` (Ask Bebenou), then `migrations/004-premium-photos.sql` (Premium and photos), then `migrations/005-premium-switch.sql` (Premium on/off switch). A new setup gets all of them from `schema.sql` automatically.
+If you set up Supabase before November 1, 2026, run the migrations you haven't run yet in the SQL Editor, in order: `migrations/002-account-deletion.sql` (account deletion), `migrations/003-ask.sql` (Ask Babynou), then `migrations/004-premium-photos.sql` (Premium and photos), then `migrations/005-premium-switch.sql` (Premium on/off switch). A new setup gets all of them from `schema.sql` automatically.
 
 ## Android app
 
