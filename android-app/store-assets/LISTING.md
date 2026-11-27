@@ -3,7 +3,7 @@
 > **Name: Bebenou.** Before the first upload, have a trademark attorney run a knockout search (US and EU; mention the existing "Bebou: Baby Tracker" app) and register the domain.
 
 Package name: `app.lexcellent.bebenou` (permanent, can't be changed after the first upload)
-Category: Parenting · Contains ads: No · In-app purchases: No (Premium is switched off in this version; see "Before you submit" in ../README.md)
+Category: Parenting · Contains ads: No · In-app purchases: No. Version 1 launches with every feature free (`premiumOpen: true` in config.js). Premium comes in a later update.
 Privacy policy URL: https://l3x509.github.io/Baby-App/privacy.html
 Account deletion URL: https://l3x509.github.io/Baby-App/delete-account.html
 Contact email: privacy@lexcellentsolutions.com (create this mailbox first)
@@ -15,7 +15,7 @@ Limits: app name 30 characters, short description 80, full description 4,000.
 Graphics in this folder:
 - `play-icon-512.png`: app icon, 512 × 512
 - `feature-graphic.png`: 1024 × 500
-- `screenshots/`: seven captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Milk stash, 3 Logging a bottle, 4 Week view, 5 Trends (dark), 6 Ask Bebenou, 7 Growth. They use a fictional 3-week-old ("Ava").
+- `screenshots/`: seven captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Milk stash, 3 Logging a bottle, 4 Week view, 5 Trends (dark), 6 Ask Bebenou, 7 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
 
 ---
 
@@ -44,6 +44,7 @@ LOG IN ONE TAP
 SHARED WITH ANYONE WHO HELPS (OPTIONAL)
 • Invite your coparent, a grandparent or a caregiver with a one-time code.
 • Every entry shows who logged it.
+• "While you were away" shows what your family logged since you last looked.
 • Give someone view-only access when they only need to look.
 
 SEE WHAT'S COMING UP
@@ -52,8 +53,12 @@ SEE WHAT'S COMING UP
 • Upcoming doctor appointments, with details you can copy and send.
 • The next well-baby checkup on the American Academy of Pediatrics schedule.
 
+IS SHE GETTING ENOUGH?
+• A clear check of feeds, milk, wet and dirty diapers against the usual ranges for her age.
+• A gentle heads-up when a feed seems overdue, right on the Feed line.
+• Average amount per feed and time between feeds, top-ups included.
+
 UNDERSTAND THE PATTERNS
-• Today so far: pick the stats you care about.
 • A 24-hour timeline for each day.
 • 7, 14 and 30-day charts for sleep, feeds, milk and diapers.
 • Growth charts with the WHO median as a reference line.
@@ -61,12 +66,14 @@ UNDERSTAND THE PATTERNS
 
 MILK STASH, REMINDERS AND REPORTS
 • Track pumped milk in the fridge and freezer, oldest first, with use-by dates.
+• Safe storage times for breast milk and formula, from the CDC, one tap away.
+• A reminder to get the next bottle ready.
 • Reminders for the next feed, vitamin D, medicine and appointments.
 • A doctor report (PDF) with growth, the last 14 days and health notes.
 • Works offline and syncs when you're back online.
 
 MAKE IT YOURS
-• Eight warm themes, each with a light and dark version for night feeds.
+• Eight warm themes, each with a light and dark version, plus a dim night mode for 3 AM feeds.
 • Five icon styles, including emoji.
 • Arrange the log tiles in the order you use them.
 
@@ -86,7 +93,7 @@ Bebenou is a log, not medical advice. Nap windows, growth reference lines and fe
 
 ## Play Console answers
 
-**App access:** All features need an account. Provide a review account (email + password) with a baby already added, under App content → App access.
+**App access:** Without signing in, the app shows sample data. Logging your own baby needs an account. Provide a review account (email + password) with a baby already added, under App content → App access.
 
 **Ads:** No ads.
 
@@ -95,7 +102,7 @@ Bebenou is a log, not medical advice. Nap windows, growth reference lines and fe
 **Target audience and content:** 18 and over only. The app is for parents and caregivers; children don't use it. This keeps it out of the Families program.
 
 **Data safety:**
-- Data collected: Personal info → Email address, Name (the family display name) · Health and fitness → Health info (the baby's logs). Optional: none of it is used for ads or analytics.
+- Data collected: Personal info → Email address, Name (the family display name; from Google if the parent uses "Continue with Google") · Health and fitness → Health info (the baby's logs) · Photos and videos → Photos (optional: milestone and profile photos the parent adds). None of it is used for ads or analytics.
 - Purpose: App functionality and Account management.
 - Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Bebenou sends the question and a log summary (no names or email) to Anthropic only when a parent asks for a personal answer.
 - Encrypted in transit: Yes.

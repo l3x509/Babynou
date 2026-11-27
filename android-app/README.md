@@ -64,10 +64,23 @@ Inside the app:
 
 Your Supabase keys come from `config.js` in the repo root, so the app and the website share the same family logs.
 
-## Before you submit
+## Before you submit (v1.0, free launch)
 
-- **Run `migrations/002-account-deletion.sql` in Supabase** (SQL Editor → New query → Run). Google Play requires account deletion in the app and on the web; the app's **Settings → Account → Delete my account** and `delete-account.html` both use it.
-- **Premium is switched off** for now (`CONFIG={payments:false}` near the top of the script in `index.html`). Google Play requires Google Play Billing for selling digital features in an app, so turn it on only after billing is built.
-- **Create the privacy@lexcellentsolutions.com mailbox.** It is the contact on the privacy, terms and deletion pages and in the listing.
-- **Name: Bebenou** (package `app.lexcellent.bebenou`). Do the trademark knockout search before the first upload; the package name can't change afterwards.
-- **Test on a real phone** (sign in, invite, Back button, dark mode, delete account with a test account) with an internal-testing build before production.
+Weekend checklist, in order. Details for each Supabase step are in the main README.
+
+1. **Supabase → SQL Editor:** run `migrations/002`, `003`, `004` and `005` in order (each is safe to run twice).
+2. **Supabase → Authentication → Emails → SMTP:** connect Resend (or Brevo) with a sender like `hello@lexcellentsolutions.com`. Without it, sign-up confirmation and password reset emails only reach your own team (2 an hour).
+3. **Supabase → Authentication → URL Configuration:** Site URL and Redirect URLs = `https://l3x509.github.io/Baby-App/`.
+4. **Create the privacy@lexcellentsolutions.com mailbox** (or an alias to your inbox). It's the contact on the privacy, terms and deletion pages and in the listing.
+5. **Optional: Ask's personal answers.** Deploy `supabase/functions/ask` and add the `ANTHROPIC_API_KEY` secret (main README, "Ask Bebenou"). Without it, Ask still answers from the built-in guides.
+6. **Optional: Google sign-in.** The button stays hidden while `googleWebClientId` is empty, so this can wait for an update.
+7. **Build:** `npm install`, `npm run sync`, `npm run open`, then Generate Signed App Bundle with your keystore.
+8. **Play Console:** create the app, fill the listing and App content from `store-assets/LISTING.md`, upload to **Internal testing**, install it on your phone, then promote the same build to **Production**.
+
+**Premium is free for everyone in v1** (`premiumOpen: true` in `config.js`; Settings shows "Every feature is free"). To start selling it later: set up the Play subscription and RevenueCat, deploy `supabase/functions/premium`, fill in `rcAndroidKey`, then set `premiumOpen: false`. To let launch families keep Premium as a thank-you, first run this in the SQL Editor:
+
+```
+update premium_access set premium = true, note = 'launch family' where premium = false;
+```
+
+**Name: Bebenou** (package `app.lexcellent.bebenou`). The package name can't change after the first upload; the display name can.

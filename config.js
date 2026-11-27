@@ -27,5 +27,7 @@ window.NESTLING_CONFIG = {
   rcWebPurchaseLink: "",
   webUrl: "https://l3x509.github.io/Baby-App/",
   googleWebClientId: "",
+  // Launch: every feature is free. Set to false (and fill in rcAndroidKey) when Premium goes on sale.
+  premiumOpen: true,
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkamNtcnpmZHJxcXFtdmVsZGlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMzY1NjIsImV4cCI6MjEwODgxMjU2Mn0.MW68wCM-phc9kSV5-VnwPdK1FotAqnuVeceZzvwt9SY"
 };

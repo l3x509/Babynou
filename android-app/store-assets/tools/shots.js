@@ -11,7 +11,7 @@ const shot=async(name,{theme='peach',dark=false,icons='soft',view='today',act,sc
  await ctx.addInitScript(([p,d])=>{try{localStorage.setItem('nestling.prefs',JSON.stringify(p));localStorage.setItem('nestling.v1',JSON.stringify(d));}catch(e){}},[{theme,icons,appearance:dark?'dark':'light',rnRange:rn||'24h',stashOpen:true},DATA]);
  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({contentType:'text/css',body:fontCss}));await ctx.route(/fonts\.gstatic|cdn\.jsdelivr/,r=>r.fulfill({body:''}));
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));await p.clock.install({time:NOW});await p.goto('http://localhost:8796/');await p.waitForTimeout(500);
- if(view!=='today'){await p.click(`#tabbar [data-view=${view}]`);await p.waitForTimeout(200);}
+ if(view!=='today'){await p.click(`.tabbar [data-view=${view}]`);await p.waitForTimeout(200);}
  if(act) await act(p);
  if(scroll) await p.evaluate(s=>{const el=document.querySelector(s); if(el) window.scrollTo(0,el.getBoundingClientRect().top+scrollY-12);},scroll);
  await p.waitForTimeout(250);await p.screenshot({path:OUT+name});await ctx.close();};
