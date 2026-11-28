@@ -7,12 +7,12 @@ The website (babynou.com) updates on every push. The Android app only gets these
 Changes since the 1.0 build:
 
 - Nursing is pink (it was dark blue) in Right now, the legend, the day strip and the Trends nursing chart. Bottles stay blue.
-- Right now, Feed line (24 h view): the bar now shows the time between feeds instead of repeating the Milk bar. Each stretch between two feeds is a block; a daytime stretch over 4 hours is orange (same rule as the "Was a feed missed?" warning), the longest stretch shows its length, and the stretch since the last feed is striped. The 7-day view is unchanged.
+- Right now: Feed and Milk are now one Feed row (last feed time and amount, next feed, milk total and feed count, with the milk bar). A new Sleep row shows Awake / Sleeping time, the last nap or night sleep, total sleep for 24 h (or a daily average in the 7-day view) with the usual range for the baby's age, and a bar of night sleep and naps. It appears once sleep has been logged.
 
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
-> • The Feed bar now shows the time between feeds, with long daytime gaps in orange.
+> • Home now shows sleep: how long she's been awake, her last nap and total sleep, next to feeds and diapers.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
