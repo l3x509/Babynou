@@ -13,12 +13,15 @@ Changes since the 1.0 build:
 
 - Milk stash tile (Premium) in the log row, after Pump, showing how much milk is in the stash. Tapping it jumps to the Milk stash card (or opens Add milk when there's no stash yet). It can be moved or hidden in Settings like the other tiles.
 
+- Two new icon styles in Settings → Look: Outline (colored ring, no fill) and Stickers (white tilted stickers with a colored outline).
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
 > • Home now shows sleep: how long she's been awake, her last nap and total sleep, next to feeds and diapers.
 > • Premium: a countdown for prepared formula bottles, so you know when to toss them.
 > • Premium: a Milk stash tile on Home shows how much milk you have saved.
+> • Two new icon styles: Outline and Stickers.
 > • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
