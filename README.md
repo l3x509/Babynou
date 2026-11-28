@@ -118,7 +118,7 @@ Reported answers appear in Table Editor → `ask_reports`. Review them now and t
 
 Accounts use email and password, and Premium belongs to the account, so people must be able to get back in. Supabase's built-in email only sends to members of your Supabase team, so connect your own sender once:
 
-1. **Email sender:** create a free account with an email service such as Resend or Brevo, verify your domain (for example `lexcellentsolutions.com`), and copy its SMTP details.
+1. **Email sender:** create a free account with an email service such as Resend or Brevo, verify your domain (for example `babynou.com`), and copy its SMTP details.
 2. **Supabase → Authentication → Emails → SMTP Settings:** turn on Custom SMTP and paste the host, port, username and password. Sender: `Babynou <no-reply@yourdomain>`.
 3. **Supabase → Authentication → URL Configuration:** set Site URL to `https://l3x509.github.io/Baby-App/` and add the same address under Redirect URLs. It must match `webUrl` in `config.js`.
 4. Optional: in Emails → Templates → Reset Password, change the subject to "Reset your Babynou password".

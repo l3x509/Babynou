@@ -69,9 +69,9 @@ Your Supabase keys come from `config.js` in the repo root, so the app and the we
 Weekend checklist, in order. Details for each Supabase step are in the main README.
 
 1. **Supabase → SQL Editor:** run `migrations/002`, `003`, `004` and `005` in order (each is safe to run twice).
-2. **Supabase → Authentication → Emails → SMTP:** connect Resend (or Brevo) with a sender like `hello@lexcellentsolutions.com`. Without it, sign-up confirmation and password reset emails only reach your own team (2 an hour).
+2. **Supabase → Authentication → Emails → SMTP:** connect Resend (or Brevo) with a sender like `hello@babynou.com`. Without it, sign-up confirmation and password reset emails only reach your own team (2 an hour).
 3. **Supabase → Authentication → URL Configuration:** Site URL and Redirect URLs = `https://l3x509.github.io/Baby-App/`.
-4. **Create the privacy@lexcellentsolutions.com mailbox** (or an alias to your inbox). It's the contact on the privacy, terms and deletion pages and in the listing.
+4. **privacy@babynou.com** is the contact on the privacy, terms and deletion pages and in the listing (done).
 5. **Optional: Ask's personal answers.** Deploy `supabase/functions/ask` and add the `ANTHROPIC_API_KEY` secret (main README, "Ask Babynou"). Without it, Ask still answers from the built-in guides.
 6. **Optional: Google sign-in.** The button stays hidden while `googleWebClientId` is empty, so this can wait for an update.
 7. **Build:** `npm install`, `npm run sync`, `npm run open`, then Generate Signed App Bundle with your keystore.
