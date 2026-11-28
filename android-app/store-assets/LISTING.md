@@ -112,6 +112,6 @@ Babynou is a log, not medical advice. Nap windows, growth reference lines and fe
 
 **AI-generated content:** Ask Babynou uses Claude (Anthropic) for personal answers. Every AI answer has a Report button (reasons: wrong or unsafe, not helpful, offensive); reports are saved to the ask_reports table for review. Emergencies (trouble breathing, turning blue, seizure, hard to wake) skip the AI and show "Call 911 now".
 
-**Account deletion:** In-app at Settings → Account → Delete my account; web at the account deletion URL above.
+**Account deletion:** In-app at Settings → Data and backup → Delete my account; web at the account deletion URL above.
 
 **Testing:** If the app is published from the Lexcellent Solutions LLC organization account (like Haiti Quiz Challenge and Paskle), the 12-tester, 14-day closed test for new personal accounts doesn't apply. Still start with Internal testing.

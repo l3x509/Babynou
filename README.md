@@ -98,8 +98,8 @@ Entries always come live from Supabase. If you're offline, the app still opens, 
 
 ## Moving entries from the Claude version
 
-1. In the Claude version, go to **Settings → Backup & restore → Save backup**.
-2. On your website, after you've signed in, go to **Settings → Backup & restore → Import backup** and choose that file.
+1. In the Claude version, go to **Settings → Data and backup → Save backup**.
+2. On your website, after you've signed in, go to **Settings → Data and backup → Import backup** and choose that file.
 
 Import skips anything you already have, so running it twice is safe.
 
