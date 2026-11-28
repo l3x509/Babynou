@@ -3423,7 +3423,7 @@ async function googleSignIn(){
 // Name from Google, used to prefill "Your name, shown to family".
 const googleName = () => session?.user?.user_metadata?.given_name || (session?.user?.user_metadata?.full_name||'').split(' ')[0] || '';
 // Password reset: Supabase emails a link back to the web app, which then asks for a new password.
-const resetUrl = () => CFG.webUrl || (NATIVE ? 'https://l3x509.github.io/Babynou/' : location.origin+location.pathname);
+const resetUrl = () => CFG.webUrl || (NATIVE ? 'https://babynou.com/' : location.origin+location.pathname);
 async function forgotPassword(){
   const em=(document.getElementById('si_email')?.value||'').trim(), st=document.getElementById('siStatus');
   if(!/^\S+@\S+\.\S+$/.test(em)){ st.textContent='Type your email above, then tap Forgot your password? again.'; document.getElementById('si_email')?.focus(); return; }

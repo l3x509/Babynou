@@ -1,0 +1,18 @@
+# Babynou on Hostinger (Apache/LiteSpeed). Ignored by GitHub Pages.
+
+# Always use https
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# babynou.com without www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Source files that live in the repo but aren't part of the website
+RedirectMatch 404 ^/(android-app|migrations|supabase|\.git)(/|$)
+RedirectMatch 404 ^/(schema\.sql|README\.md|.*\.md)$
+
+# The app checks for updates on every open: never cache the page or the service worker
+<FilesMatch "\.(html|webmanifest)$|^sw\.js$|^config\.js$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>

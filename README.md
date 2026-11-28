@@ -74,7 +74,7 @@ Click **Commit changes**. That's the only edit you make.
 
 Host this repo the same way you host jemmyop. `index.html` and `config.js` must sit side by side.
 
-With GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root) → Save**. The site appears at `https://l3x509.github.io/Babynou/` within a minute or two.
+With GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root) → Save**. The site appears at `https://babynou.com/` within a minute or two.
 Open the site, tap **Sign in**, choose **Create account**, and add your baby.
 
 ## 6. Invite your coparent
@@ -120,7 +120,7 @@ Accounts use email and password, and Premium belongs to the account, so people m
 
 1. **Email sender:** create a free account with an email service such as Resend or Brevo, verify your domain (for example `babynou.com`), and copy its SMTP details.
 2. **Supabase → Authentication → Emails → SMTP Settings:** turn on Custom SMTP and paste the host, port, username and password. Sender: `Babynou <no-reply@yourdomain>`.
-3. **Supabase → Authentication → URL Configuration:** set Site URL to `https://l3x509.github.io/Babynou/` and add the same address under Redirect URLs. It must match `webUrl` in `config.js`.
+3. **Supabase → Authentication → URL Configuration:** set Site URL to `https://babynou.com/` and add the same address under Redirect URLs. It must match `webUrl` in `config.js`.
 4. Optional: in Emails → Templates → Reset Password, change the subject to "Reset your Babynou password".
 
 The reset link opens the web app, which asks for a new password. The new password then works in the Android app too.
@@ -130,7 +130,7 @@ The reset link opens the web app, which asks for a new password. The new passwor
 "Continue with Google" appears on the sign-in screen once `googleWebClientId` is set in `config.js`. On the website it uses Google's sign-in page; in the Android app it uses the phone's Google account picker (no password).
 
 1. **Google Cloud Console** (console.cloud.google.com), one project for everything:
-   - APIs & Services → OAuth consent screen: app name Babynou, support email, logo, and the privacy policy link (`https://l3x509.github.io/Babynou/privacy.html`). Scopes: email, profile, openid. Publish the app (move it out of Testing).
+   - APIs & Services → OAuth consent screen: app name Babynou, support email, logo, and the privacy policy link (`https://babynou.com/privacy.html`). Scopes: email, profile, openid. Publish the app (move it out of Testing).
    - Credentials → Create OAuth client ID → **Web application**. Authorized redirect URI: `https://gdjcmrzfdrqqqmveldii.supabase.co/auth/v1/callback`. Copy the client ID and secret.
    - Credentials → Create OAuth client ID → **Android**, package `app.lexcellent.bebenou`, with the SHA-1 of your upload key. Make a second Android client with the SHA-1 from Play Console → Test and release → App integrity → **App signing key certificate**. Without the Play one, Google sign-in fails for people who install from the Play Store.
 2. **Supabase → Authentication → Sign In / Providers → Google:** turn it on. Paste the Web client ID and secret. In **Client IDs**, list the Web client ID and both Android client IDs, separated by commas. Leave "Skip nonce checks" off.
