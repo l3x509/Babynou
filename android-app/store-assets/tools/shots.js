@@ -6,9 +6,9 @@ const html=fs.readFileSync(R+'index.html','utf8').replace('</head>','<style>.ban
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];if(u==='/'||u==='/index.html'){r.setHeader('content-type','text/html; charset=utf-8');return r.end(html);} if(u==='/config.js'){r.setHeader('content-type','application/javascript');return r.end('window.NESTLING_CONFIG={};');} const f=path.join(R,u);if(fs.existsSync(f)&&fs.statSync(f).isFile()){return r.end(fs.readFileSync(f));}r.statusCode=404;r.end();}).listen(8796);
 const NOW=new Date('2026-11-03T15:10:00-05:00').getTime(); const DATA=require('./data.js')(NOW);
 (async()=>{const b=await chromium.launch();const errs=[];
-const shot=async(name,{theme='peach',dark=false,icons='soft',view='today',act,scroll,rn}={})=>{
+const shot=async(name,{theme='peach',dark=false,icons='soft',view='today',act,scroll,rn,layout}={})=>{
  const ctx=await b.newContext({viewport:{width:390,height:720},deviceScaleFactor:3,timezoneId:'America/New_York',colorScheme:dark?'dark':'light'});
- await ctx.addInitScript(([p,d])=>{try{localStorage.setItem('nestling.prefs',JSON.stringify(p));localStorage.setItem('nestling.v1',JSON.stringify(d));}catch(e){}},[{theme,icons,appearance:dark?'dark':'light',rnRange:rn||'24h',stashOpen:true},DATA]);
+ await ctx.addInitScript(([p,d])=>{try{localStorage.setItem('nestling.prefs',JSON.stringify(p));localStorage.setItem('nestling.v1',JSON.stringify(d));}catch(e){}},[{theme,icons,appearance:dark?'dark':'light',rnRange:rn||'24h',stashOpen:true,...(layout?{homeLayout:layout}:{})},DATA]);
  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({contentType:'text/css',body:fontCss}));await ctx.route(/fonts\.gstatic|cdn\.jsdelivr/,r=>r.fulfill({body:''}));
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));await p.clock.install({time:NOW});await p.goto('http://localhost:8796/');await p.waitForTimeout(500);
  if(view!=='today'){await p.click(`.tabbar [data-view=${view}]`);await p.waitForTimeout(200);}
@@ -22,4 +22,5 @@ await shot('4-trends.png',{theme:'lullaby',dark:true,view:'history',act:async p=
 await shot('5-growth.png',{theme:'sky',view:'health',scroll:'#app .panel'});
 await shot('6-ask.png',{theme:'cotton',view:'ask',act:async p=>{await p.fill('#askQ','Is she getting enough milk?');await p.click('#askForm button[type=submit]');await p.waitForTimeout(600);}});
 await shot('7-week.png',{rn:'7d',theme:'peach'});
+await shot('8-simple.png',{theme:'sky',layout:'classic'});
 console.log('errors',errs);srv.close();await b.close();})();

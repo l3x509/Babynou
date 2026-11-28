@@ -7,6 +7,7 @@ const fonts=`@font-face{font-family:B;font-weight:700;src:url(data:font/woff2;ba
 const MARK=c=>`<svg viewBox="0 0 32 32" width="100%" height="100%"><path d="M8 18c2 5 14 5 16 0" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="12" r="4" fill="${c}"/></svg>`;
 const S=[
  ['1-home.png','Everything at a glance','Last feed, milk and diapers, with the day laid out hour by hour.','#fff1ea','#f6c9b6','#c9543f'],
+ ['8-simple.png','Or keep it simple','Big, clear tiles: last feed, milk today and last diaper.','#eef6fd','#c4dff4','#2f7fc4'],
  ['3-stash.png','Your milk stash, sorted','Oldest bag first, with use-by dates for fridge and freezer.','#fff6ef','#f9d9c4','#c9543f'],
  ['2-log.png','Log it in one tap','Bottles from the stash come out of it automatically.','#eefaf4','#bfe8d4','#258a63'],
  ['7-week.png','Today or the whole week','Switch to 7-day averages and see her rhythm.','#fff1ea','#f6c9b6','#c9543f'],
