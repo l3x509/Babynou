@@ -74,7 +74,7 @@ Click **Commit changes**. That's the only edit you make.
 
 Host this repo the same way you host jemmyop. `index.html` and `config.js` must sit side by side.
 
-With GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root) → Save**. The site appears at `https://babynou.com/` within a minute or two.
+Live at **https://babynou.com/**, hosted on Hostinger: hPanel → Websites → Manage → Advanced → **Git** → Connect with GitHub → repo `l3x509/Babynou`, branch `main`, folder `public_html`, with Auto-deployment on. Every push to `main` updates the site. `.htaccess` forces https, keeps the app page and service worker from being cached, and hides the repo-only folders (android-app, migrations, supabase).
 Open the site, tap **Sign in**, choose **Create account**, and add your baby.
 
 ## 6. Invite your coparent
