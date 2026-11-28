@@ -542,7 +542,9 @@ html[data-night] .btn{min-height:44px}html[data-night] .lt{min-height:84px}html[
 .al{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4;border:0;font:inherit;text-align:left;width:100%}
 .al .ii{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none}.al .ii svg{width:16px;height:16px}
 .al-red{background:color-mix(in srgb,#d64545 12%,var(--surface));color:color-mix(in srgb,#b02a2a 80%,var(--ink))}.al-red .ii{background:color-mix(in srgb,#d64545 18%,transparent);color:#c23434}
-.gbtn{width:100%;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:600}.gbtn svg{width:18px;height:18px}.ordiv{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:13px;margin:2px 0}.ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--line,#e5ddd8)}.dangerzone{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.endchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 4px}.endchips .note{flex-basis:100%;margin:2px 0 0}.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sleep) 18%,var(--surface));border-color:var(--sleep);color:var(--ink)}.linkbtn{background:none;border:0;padding:0;font:inherit;color:color-mix(in srgb,var(--accent) 75%,var(--ink));text-decoration:underline;font-weight:600;cursor:pointer}.toast.sleepend{width:max-content;max-width:92vw}#toastRoot .toast+.toast.sleepend{bottom:calc(136px + env(safe-area-inset-bottom,0px))}.rwarn{display:inline-flex;align-items:center;gap:5px;color:var(--warn-ink);font-weight:600}.rwarn svg{flex:none}.rn:has(.rwarn) .ri{background:var(--warn-bg);color:var(--warn-ink)}.lt{position:relative}.ltlock{position:absolute;top:5px;right:7px;font-size:11px;line-height:1;color:var(--accent)}.stash-empty{display:block!important}.srecent{margin-top:4px}.stog.srtog{font-size:13px;font-weight:500;color:var(--ink-3);margin-top:10px}.ssum .sub{display:block}
+.gbtn{width:100%;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:600}.gbtn svg{width:18px;height:18px}.ordiv{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:13px;margin:2px 0}.ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--line,#e5ddd8)}.dangerzone{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.endchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 4px}.endchips .note{flex-basis:100%;margin:2px 0 0}.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sleep) 18%,var(--surface));border-color:var(--sleep);color:var(--ink)}.linkbtn{background:none;border:0;padding:0;font:inherit;color:color-mix(in srgb,var(--accent) 75%,var(--ink));text-decoration:underline;font-weight:600;cursor:pointer}.toast.sleepend{width:max-content;max-width:92vw}#toastRoot .toast+.toast.sleepend{bottom:calc(136px + env(safe-area-inset-bottom,0px))}.rwarn{display:inline-flex;align-items:center;gap:5px;color:var(--warn-ink);font-weight:600}.rwarn svg{flex:none}.rn:has(.rwarn) .ri{background:var(--warn-bg);color:var(--warn-ink)}.lt{position:relative}.panel.stash.flash{animation:sflash 1.2s ease}@keyframes sflash{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--feed) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.ltbadge{position:absolute;top:4px;right:2px;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ltlock{position:absolute;top:5px;right:7px;font-size:11px;line-height:1;color:var(--accent)}.stash-empty{display:block!important}.srecent{margin-top:4px}.stog.srtog{font-size:13px;font-weight:500;color:var(--ink-3);margin-top:10px}.ssum .sub{display:block}
 .sflow{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--fbar,#e9ddd6) 12%,var(--surface,#fff))}.sflow .mgk{margin-bottom:4px}
 .sfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sfg div{display:flex;flex-direction:column;min-width:0}.sfg span{font-size:12px;color:var(--ink-3)}.sfg b{font-size:16px;color:var(--ink)}
 .sfnet.up b{color:var(--growth,#3f8f5a)}.sfnet.down b{color:var(--warn-ink)}.srow2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;font-size:14px;color:var(--ink-2)}.sehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.mguide{margin-top:12px;border-top:1px solid var(--line,#eee);padding-top:6px}.mgh{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:4px 0;font:inherit;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer;text-align:left}.mgh .mgc{margin-left:auto;font-size:12px;color:var(--ink-3)}.mguide>.mgh+.mgrow{margin-top:4px}.mgmore{display:block;margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:color-mix(in srgb,var(--accent) 75%,var(--ink))}.mgh svg{flex:none;color:var(--ink-3)}.mgrow{margin-top:6px}.mgk{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:3px}.mgts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mgt{background:color-mix(in srgb,var(--fbar,#e9ddd6) 14%,var(--surface,#fff));border-radius:10px;padding:5px 4px;text-align:center;min-width:0}.mgt span{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mgt b{display:block;font-size:13px;white-space:nowrap}.mguide table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.mguide td{padding:5px 0;border-bottom:1px solid var(--line,#eee);vertical-align:top}.mguide td+td{text-align:right;font-weight:600;padding-left:10px;width:40%}.askh{display:flex;align-items:center;gap:6px;font-size:14px;margin:14px 0 6px;color:var(--ink-2)}.al-amber{background:var(--warn-bg);color:var(--warn-ink)}.al-info{background:color-mix(in srgb,var(--diaper) 12%,var(--surface));color:var(--ink)}.al-info .ii{background:color-mix(in srgb,var(--diaper) 22%,transparent)}.al-amber .ii{background:color-mix(in srgb,#e0a030 20%,transparent)}
@@ -768,6 +770,7 @@ const I = {
   note:'<path d="M12 2l2.9 6.2 6.6.6-5 4.5 1.5 6.7L12 16.6 6 20l1.5-6.7-5-4.5 6.6-.6z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   spit:'<circle cx="9" cy="9" r="5"/><path d="M7.5 10.5c.8.7 2.2.7 3 0"/><path d="M15 14c1.5 1.6 3 3.4 3 4.6a2 2 0 0 1-4 0c0-.8.4-1.7 1-2.6"/>',
+  stash:'<path d="M7 3h10l1.2 4.2V19a2 2 0 0 1-2 2H7.8a2 2 0 0 1-2-2V7.2z"/><path d="M5.8 7.2h12.4"/><path d="M9.5 12.5c0-1.4 2.5-3.5 2.5-3.5s2.5 2.1 2.5 3.5a2.5 2.5 0 0 1-5 0z"/>',
   drop:'<path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/>',
   history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
   ask:'<path d="M12 3l1.8 4.9L19 9.7l-4.3 3 1.4 5.3L12 15l-4.1 3 1.4-5.3L5 9.7l5.2-1.8z"/>',
@@ -829,7 +832,8 @@ const T = {
   spit:{label:'Spit-up',cat:'feed',icon:'spit'},
   vitd:{label:'Vitamin D',cat:'health',icon:'drop'},
   note:{label:'Moment',cat:'memory',icon:'note'},
-  formula:{label:'Formula bottle',cat:'feed',icon:'bottle',hidden:true}
+  formula:{label:'Formula bottle',cat:'feed',icon:'bottle',hidden:true},
+  stash:{label:'Milk stash',cat:'feed',icon:'stash',hidden:true}   // a Home tile only, not an entry type
 };
 // Hidden types (prepared formula bottles) live with the entries so they sync, but they aren't part of the log.
 const SHOWN = x => !T[x.type]?.hidden;
@@ -999,7 +1003,7 @@ const THEMES={
 };
 const PKEY='nestling.prefs';
 const KEEP_TYPES=['growth','temp','med','symptom','doctor','vaccine','note'];
-const DEFAULT_TILES=['breast','bottle','solids','pump','spit','sleep','diaper','potty','tummy','growth','temp','med','symptom','doctor','vaccine','activity','note'];
+const DEFAULT_TILES=['breast','bottle','solids','pump','stash','spit','sleep','diaper','potty','tummy','growth','temp','med','symptom','doctor','vaccine','activity','note'];
 function tileOrder(){ const o=(Array.isArray(prefs.tiles)?prefs.tiles:[]).filter(t=>DEFAULT_TILES.includes(t)); DEFAULT_TILES.forEach(t=>{ if(!o.includes(t)) o.push(t); }); return o; }
 const isHidden = t => Array.isArray(prefs.hidden) && prefs.hidden.includes(t);
 const prefs=(()=>{ let p={}; try{ p=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}; }catch(e){} return Object.assign({theme:'peach',accent:'indigo',bg:'mist',appearance:'system',clock:'12',tiles:null,hidden:[]},p); })();
@@ -2032,6 +2036,10 @@ function formulaCard(now){
   return `<div class="panel fmcard"><h2><span>Formula ready</span>${w?'<button class="btn ghost sm" data-new="formula">+ Made a bottle</button>':''}</h2>${rows}<p class="note" style="margin:8px 0 0">Mixed formula is good for 2 hours at room temperature or 24 hours in the fridge. Once a feed starts, finish within 1 hour and toss what’s left (CDC).</p></div>`;
 }
 // Breastfeeding: start on the side used less last time
+function stashTile(){
+  const tot=isPremium()?stashItems().filter(x=>x.useBy>Date.now()).reduce((a,x)=>a+x.ml,0):0;
+  return `<button class="lt" data-act="stashTile" style="--c:var(--feed)" ${state.canWrite?'':'disabled'}><span class="sq ${IC()}">${svg('stash')}</span><span>Stash</span>${tot?`<span class="ltbadge" aria-label="${esc(U.vol(tot))} in the stash">${volRound(tot)}</span>`:''}${isPremium()?'':'<span class="ltlock" aria-label="Premium">✦</span>'}</button>`;
+}
 function nextSide(){
   const e=state.entries.find(x=>x.type==='breast' && x.end!=null); if(!e) return null;
   const t=breastTotals(e); if(!t.L && !t.R) return null;
@@ -2321,7 +2329,7 @@ function vToday(){
   const qs=tileOrder().filter(t=>!isHidden(t));
   if(formulaFamily(now) && !qs.includes('formula')){ const i=qs.indexOf('bottle'); qs.splice(i>=0?i+1:qs.length,0,'formula'); }   // formula families: a tile to start a prepared-bottle countdown
   const running=t=>t==='tummy' ? state.entries.some(x=>x.type==='activity'&&x.kind==='Tummy time'&&x.end===null) : (t==='breast'||t==='sleep') && state.entries.some(x=>x.type===t && x.end===null);
-  h+=`<div class="logrow" role="group" aria-label="Log an activity">${qs.map(t=>`<button class="lt ${running(t)?'running':''}" ${t==='tummy'?'data-new="activity" data-kind="Tummy time"':`data-new="${t}"`} style="--c:${color(t)}" ${state.canWrite?'':'disabled'}><span class="sq ${IC()}">${svg(T[t].icon)}</span><span>${t==='formula'?'Prep':T[t].label}</span>${typeLocked(t)?'<span class="ltlock" aria-label="Premium">✦</span>':''}</button>`).join('')}${(Array.isArray(prefs.customKinds)?prefs.customKinds:[]).map(k=>`<button class="lt" data-new="activity" data-kind="${esc(k)}" style="--c:var(--activity)" ${state.canWrite?'':'disabled'}><span class="sq ${IC()}">${svg('activity')}</span><span>${esc(k)}</span></button>`).join('')}<button class="lt arrange" data-act="arrange"><span class="sq">${svg('grip')}</span><span>Arrange</span></button></div>`;
+  h+=`<div class="logrow" role="group" aria-label="Log an activity">${qs.map(t=>t==='stash'?stashTile():`<button class="lt ${running(t)?'running':''}" ${t==='tummy'?'data-new="activity" data-kind="Tummy time"':`data-new="${t}"`} style="--c:${color(t)}" ${state.canWrite?'':'disabled'}><span class="sq ${IC()}">${svg(T[t].icon)}</span><span>${t==='formula'?'Prep':T[t].label}</span>${typeLocked(t)?'<span class="ltlock" aria-label="Premium">✦</span>':''}</button>`).join('')}${(Array.isArray(prefs.customKinds)?prefs.customKinds:[]).map(k=>`<button class="lt" data-new="activity" data-kind="${esc(k)}" style="--c:var(--activity)" ${state.canWrite?'':'disabled'}><span class="sq ${IC()}">${svg('activity')}</span><span>${esc(k)}</span></button>`).join('')}<button class="lt arrange" data-act="arrange"><span class="sq">${svg('grip')}</span><span>Arrange</span></button></div>`;
 
   // active timers
   const active=state.entries.filter(e=>(e.end==null && (e.type==='breast'||e.type==='sleep')) || (e.type==='activity' && e.end===null));
@@ -3244,6 +3252,9 @@ document.addEventListener('click', async ev=>{
   else if(a==='mgToggle'){ mgOpen=!mgOpen; if(!mgOpen) mgMore=false; render(); }
   else if(a==='mgMore'){ mgMore=!mgMore; render(); }
   else if(a==='stashToggle'){ prefs.stashOpen=!prefs.stashOpen; savePrefs(); render(); }
+  else if(a==='stashTile'){ if(!isPremium()){ openPaywall('stash'); return; }
+    if(prefs.stash==='hide'){ prefs.stash=''; savePrefs(); render(); }
+    const el=document.querySelector('.panel.stash'); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } else { if(!['fridge','freezer'].includes(prefs.lastStore)){ prefs.lastStore='fridge'; savePrefs(); } openEntry('pump'); } }
   else if(a==='stashAdd'){ if(!['fridge','freezer'].includes(prefs.lastStore)){ prefs.lastStore='fridge'; savePrefs(); } openEntry('pump'); }
   else if(a==='stashEdit'){ openStashEdit(t.dataset.id); }
   else if(a==='stashSave'){ const fm=document.getElementById('stashForm'), id=fm.dataset.id, v=val('sb_amt'), w=radio('sb_where');

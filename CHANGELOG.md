@@ -11,11 +11,14 @@ Changes since the 1.0 build:
 - Formula countdown (Premium): a "Prep" button (for families who give formula) and "+ Made a bottle" start a countdown for a prepared bottle: 2 hours on the counter, 24 hours in the fridge (CDC). A "Formula ready" card on Home shows the time left, turns orange in the last 15 minutes and red with "Toss it" after. Notifications 15 minutes before and at expiry. Logging a formula bottle uses the oldest prepared one (deleting that bottle puts it back). Prepared bottles don't appear in the log.
 - Nursing shortcuts (Premium): in the Breastfeed form, "Just finished?" logs a feed that ended now in two taps (Left / Right / Both, then 5, 10, 15 or 30 min); the timer buttons now sit at the bottom of the form, under "or start a timer", and the form suggests which side to start on based on last time. The running nursing timer has "Switch sides after 5m / 10m / 15m" with a vibration, a message and a notification.
 
+- Milk stash tile (Premium) in the log row, after Pump, showing how much milk is in the stash. Tapping it jumps to the Milk stash card (or opens Add milk when there's no stash yet). It can be moved or hidden in Settings like the other tiles.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
 > • Home now shows sleep: how long she's been awake, her last nap and total sleep, next to feeds and diapers.
 > • Premium: a countdown for prepared formula bottles, so you know when to toss them.
+> • Premium: a Milk stash tile on Home shows how much milk you have saved.
 > • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
