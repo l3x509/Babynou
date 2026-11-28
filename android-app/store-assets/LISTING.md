@@ -15,7 +15,7 @@ Limits: app name 30 characters, short description 80, full description 4,000.
 Graphics in this folder:
 - `play-icon-512.png`: app icon, 512 × 512
 - `feature-graphic.png`: 1024 × 500
-- `screenshots/`: seven captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Milk stash, 3 Logging a bottle, 4 Week view, 5 Trends (dark), 6 Ask Babynou, 7 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
+- `screenshots/`: eight captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Classic tiles Home, 3 Milk stash, 4 Logging a bottle, 5 Week view, 6 Trends (dark), 7 Ask Babynou, 8 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
 
 ---
 
