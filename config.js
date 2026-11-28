@@ -25,7 +25,7 @@ window.NESTLING_CONFIG = {
   supabaseUrl: "https://gdjcmrzfdrqqqmveldii.supabase.co",
   rcAndroidKey: "",
   rcWebPurchaseLink: "",
-  webUrl: "https://l3x509.github.io/Baby-App/",
+  webUrl: "https://l3x509.github.io/Babynou/",
   googleWebClientId: "",
   // Launch: every feature is free. Set to false (and fill in rcAndroidKey) when Premium goes on sale.
   premiumOpen: true,

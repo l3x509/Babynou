@@ -4,8 +4,8 @@
 
 Package name: `app.lexcellent.bebenou` (permanent, can't be changed after the first upload)
 Category: Parenting · Contains ads: No · In-app purchases: No. Version 1 launches with every feature free (`premiumOpen: true` in config.js). Premium comes in a later update.
-Privacy policy URL: https://l3x509.github.io/Baby-App/privacy.html
-Account deletion URL: https://l3x509.github.io/Baby-App/delete-account.html
+Privacy policy URL: https://l3x509.github.io/Babynou/privacy.html
+Account deletion URL: https://l3x509.github.io/Babynou/delete-account.html
 Contact email: privacy@babynou.com
 
 If you move the site to its own domain, update both URLs here and in Play Console.
