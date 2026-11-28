@@ -316,12 +316,12 @@ main{min-width:0;overflow-x:clip;padding-block:24px 96px;padding-left:max(16px,e
 .vitals small{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
 .vitals b{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .vitals:hover b{color:var(--ink)}
-:root{--fbar:#3f86d6;--fbar2:#8fbcf0;--solidc:#e39a2d;--poo:#b7791f}
-:root[data-theme="dark"]{--fbar:#7db4ee;--fbar2:#3d6fa8;--solidc:#f2b45a;--poo:#d9a050}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fbar:#7db4ee;--fbar2:#3d6fa8;--solidc:#f2b45a;--poo:#d9a050}}
+:root{--fbar:#3f86d6;--fbar2:#e8799f;--solidc:#e39a2d;--poo:#b7791f}
+:root[data-theme="dark"]{--fbar:#7db4ee;--fbar2:#e48aae;--solidc:#f2b45a;--poo:#d9a050}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fbar:#7db4ee;--fbar2:#e48aae;--solidc:#f2b45a;--poo:#d9a050}}
 html:root[data-night]{--ink:#e6d3c1;--ink-2:#b39a85;--ink-3:#836d5c;--accent-soft:#2c1f16;--tilemix:30%;
   --feed:#c9766a;--sleep:#8c80c4;--diaper:#4f9f93;--health:#c28a45;--growth:#6f9d63;--activity:#9a7fc7;--memory:#b9779d;
-  --danger:#e07a6a;--warn-bg:#2e2010;--warn-ink:#e3b878;--fbar:#9a8070;--fbar2:#5e4a3d;--solidc:#b98a4a;--poo:#a8804a;color-scheme:dark}
+  --danger:#e07a6a;--warn-bg:#2e2010;--warn-ink:#e3b878;--fbar:#9a8070;--fbar2:#9a6175;--solidc:#b98a4a;--poo:#a8804a;color-scheme:dark}
 html[data-night] .btn{min-height:44px}html[data-night] .lt{min-height:84px}html[data-night] #tabbar button{min-height:58px}
 .rnow h2{margin-bottom:4px}
 .rnow .chips .chip{padding:4px 12px}
@@ -1828,7 +1828,7 @@ function strip(day){
   });
   state.entries.forEach(x=>{
     if(x.type==='sleep' || x.start<s || x.start>=e) return;
-    if(x.type==='breast'){ const dur=x.end? x.end-x.start : breastTotals(x).total; h+=`<span class="seg" style="left:${(x.start-s)/L*100}%;width:${Math.max(.5,dur/L*100)}%;background:var(--feed);top:20%;bottom:20%"></span>`; return; }
+    if(x.type==='breast'){ const dur=x.end? x.end-x.start : breastTotals(x).total; h+=`<span class="seg" style="left:${(x.start-s)/L*100}%;width:${Math.max(.5,dur/L*100)}%;background:var(--fbar2);top:20%;bottom:20%"></span>`; return; }
     h+=`<span class="tick" style="left:${(x.start-s)/L*100}%;background:${color(x.type)}"></span>`;
   });
   if(now>=s && now<e) h+=`<span class="tick" style="left:${(now-s)/L*100}%;background:var(--ink);width:2px;top:0;bottom:0"></span>`;
@@ -2516,7 +2516,7 @@ function vStats(noHead){
   if(S.some(s=>s.bottleMl)){ const b=FA.perBottle, ms=use.length?moreSoon(Math.min(...use.map(s=>s.d)), dayAdd(Math.max(...use.map(s=>s.d)),1)):null;
     h+=card('Milk by bottle', U.vol(avgOf(use,'bottleMl')), `a day${b?' · '+U.vol(b)+' a feed':''}`, pill('bottleMl',15,v=>U.vol(v)), tChart(S,[{name:'Bottle',color:'var(--fbar)',vals:S.map(s=>toU(s.bottleMl))}],toU(avgOf(use,'bottleMl')),fU), ms?`<p class="msoon">${svg('bottle','width="15" height="15"')}<span>${[...moreSoonText(ms, nm),'Ask your pediatrician if you’re unsure.'].map(t=>`<span>${t}</span>`).join(' ')}</span></p>`:''); }
   // nursing
-  if(S.some(s=>s.breastMs)) h+=card('Nursing', fmtDur(avgOf(use,'breastMs')), 'a day'+(FA.perNurse?` · ${fmtDur(FA.perNurse)} a feed`:''), pill('breastMs',10*MIN,fmtDur), tChart(S,[{name:'Nursing',color:'color-mix(in srgb,var(--feed) 60%,var(--surface))',vals:S.map(s=>s.breastMs/HR)}],avgOf(use,'breastMs')/HR,(v,ax)=>ax?(Math.round(v*10)/10)+'h':fmtDur(v*HR)));
+  if(S.some(s=>s.breastMs)) h+=card('Nursing', fmtDur(avgOf(use,'breastMs')), 'a day'+(FA.perNurse?` · ${fmtDur(FA.perNurse)} a feed`:''), pill('breastMs',10*MIN,fmtDur), tChart(S,[{name:'Nursing',color:'var(--fbar2)',vals:S.map(s=>s.breastMs/HR)}],avgOf(use,'breastMs')/HR,(v,ax)=>ax?(Math.round(v*10)/10)+'h':fmtDur(v*HR)));
   // diapers
   const dl=`<div class="legend" style="margin:2px 0 4px"><span><i style="background:var(--diaper)"></i>Wet</span><span><i style="background:repeating-linear-gradient(45deg,var(--poo) 0 3px,var(--diaper) 3px 6px)"></i>Both</span><span><i style="background:var(--poo)"></i>Dirty</span></div>`;
   h+=card('Diapers', String(Math.round(avgOf(use,'diapers'))), `a day · ${Math.round(avgOf(use,'wet'))} wet, ${Math.round(avgOf(use,'dirty'))} dirty`, pill('diapers',1,v=>String(Math.max(1,Math.round(v)))),
