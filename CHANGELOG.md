@@ -8,11 +8,15 @@ Changes since the 1.0 build:
 
 - Nursing is pink (it was dark blue) in Right now, the legend, the day strip and the Trends nursing chart. Bottles stay blue.
 - Right now: Feed and Milk are now one Feed row (last feed time and amount, next feed, milk total and feed count, with the milk bar). A new Sleep row shows Awake / Sleeping time, the last nap or night sleep, total sleep for 24 h (or a daily average in the 7-day view) with the usual range for the baby's age, and a bar of night sleep and naps. It appears once sleep has been logged.
+- Formula countdown (Premium): a "Prep" button (for families who give formula) and "+ Made a bottle" start a countdown for a prepared bottle: 2 hours on the counter, 24 hours in the fridge (CDC). A "Formula ready" card on Home shows the time left, turns orange in the last 15 minutes and red with "Toss it" after. Notifications 15 minutes before and at expiry. Logging a formula bottle uses the oldest prepared one (deleting that bottle puts it back). Prepared bottles don't appear in the log.
+- Nursing shortcuts (Premium): in the Breastfeed form, "Just finished?" logs a feed that ended now in two taps (Left / Right / Both, then 5, 10 or 15 min), and the form suggests which side to start on based on last time. The running nursing timer has "Switch sides after 5m / 10m / 15m" with a vibration, a message and a notification.
 
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
 > • Home now shows sleep: how long she's been awake, her last nap and total sleep, next to feeds and diapers.
+> • Premium: a countdown for prepared formula bottles, so you know when to toss them.
+> • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
