@@ -17,6 +17,7 @@ Changes since the 1.0 build:
 
 - The Bottle form starts with the same contents as the last bottle (formula or breast milk).
 
+- Growth form: height and head size each have their own in / cm switch (head defaults to cm, as most doctors measure it); belly and chest follow the head unit. Each choice is remembered.
 - Growth form: when a height or head size only makes sense in the other unit (for example 21.5 typed while cm is selected), the warning shows the number in the unit typed and offers a one-tap fix ("Use 21.5 in") that converts just that field.
 
 **Release notes for Play** (≤ 500 characters, update as items are added):
