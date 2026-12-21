@@ -20,6 +20,9 @@ Changes since the 1.0 build:
 - Growth form: height and head size each have their own in / cm switch (head defaults to cm, as most doctors measure it); belly and chest follow the head unit. Each choice is remembered.
 - Growth form: when a height or head size only makes sense in the other unit (for example 21.5 typed while cm is selected), the warning shows the number in the unit typed and offers a one-tap fix ("Use 21.5 in") that converts just that field.
 
+- Opening the app: a signed-in parent now sees their own log straight away (from this phone's copy) while the app checks the connection, instead of the sample data for a moment.
+- Sample data: a sleep that is still going on shows as "Sleeping" with a running timer (it used to say "Awake 0m, woke just now" at night).
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.

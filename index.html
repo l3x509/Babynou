@@ -1069,8 +1069,8 @@ function sampleData(){
     const at=(h,m=0)=>base+h*HR+m*MIN+Math.round((rnd()-.5)*20)*MIN;
     // night sleep from previous evening is logged on that day; this day: wake ~6:45
     const naps=[[9,15,70],[13,0,85],[16,40,40]];
-    naps.forEach(([h,m,dur])=>{ const s=at(h,m); if(s<now) add({type:'sleep',kind:'nap',start:s,end:Math.min(now,s+(dur+Math.round(rnd()*20-10))*MIN)}); });
-    const ns=at(19,30); if(ns<now) add({type:'sleep',kind:'night',start:ns,end:Math.min(now, ns+11*HR+Math.round(rnd()*40)*MIN)});
+    naps.forEach(([h,m,dur])=>{ const s=at(h,m), e=s+(dur+Math.round(rnd()*20-10))*MIN; if(s<now) add({type:'sleep',kind:'nap',start:s,end:e>now?null:e}); });   // a nap still going on shows as a running timer
+    const ns=at(19,30), ne=ns+11*HR+Math.round(rnd()*40)*MIN; if(ns<now) add({type:'sleep',kind:'night',start:ns,end:ne>now?null:ne});   // night sleep still going on: shown as sleeping, not 'woke just now'
     [[6,50],[10,45],[14,40],[18,50]].forEach(([h,m],i)=>{ const s=at(h,m); if(s>now) return;
       if(i%2===0){ const l=(7+Math.round(rnd()*6))*MIN, r=(6+Math.round(rnd()*6))*MIN; add({type:'breast',start:s,end:s+l+r,left:l,right:r,active:null}); }
       else add({type:'bottle',start:s,amount:150+Math.round(rnd()*4)*15,contents: rnd()>.5?'breastmilk':'formula'}); });
@@ -3697,7 +3697,7 @@ function startAuth(){
     const id=s?.user?.id||null;
     if(id && id!==currentUser){ currentUser=id; setTimeout(afterSignIn,0); }
     else if(!id && currentUser){ currentUser=null; setTimeout(signedOut,0); }
-    else if(!id && event==='INITIAL_SESSION'){ render(); if(pendingJoin()) setTimeout(()=>openSignIn('Sign in to join the log you were invited to.'),0); }
+    else if(!id && event==='INITIAL_SESSION'){ if(bootCached){ bootCached=false; baby=null; members=[]; showSample(); } render(); if(pendingJoin()) setTimeout(()=>openSignIn('Sign in to join the log you were invited to.'),0); }
   });
 }
 async function afterSignIn(){
@@ -3719,9 +3719,22 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ---------- boot ---------- */
+// Signed in before? Show the last log from this phone right away (no sample-data flash) while sign-in is checked.
+let bootCached=false;
+function bootFromCache(){
+  try{
+    if(!sb || !prefs.activeBaby) return false;
+    const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k)); if(!k) return false;
+    const tok=JSON.parse(localStorage.getItem(k)||'null'), u=tok?.user?.id || tok?.currentSession?.user?.id; if(!u) return false;
+    const c=JSON.parse(localStorage.getItem(CKEY(prefs.activeBaby))||'null'); if(!c?.b) return false;
+    applyBabyRow(c.b); baby=c.b; members=c.members||[]; const me=members.find(m=>m.user_id===u);
+    state.canWrite=!me||me.role!=='viewer'; state.entries=withOutbox(c.entries||[]); state.mode='cloud'; state.me=u; state.offline=false;
+    bootCached=true; return true;
+  }catch(e){ return false; }
+}
 function boot(){
   captureJoin();
-  showSample(); render();
+  if(!bootFromCache()) showSample(); render();
   if(sb){ startAuth(); return; }
   if(cloudWanted){ state.syncError=true; render(); return; }
   fallbackLocal();
