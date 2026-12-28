@@ -36,6 +36,8 @@ Changes since the 1.0 build:
 
 - Ask: **Your recent questions** at the top of Ask shows the last 5 questions. Tap one to read the answer again (it doesn't use a question), or tap "Ask again with the latest log" for a new answer. Saved on the device only, with a Clear history button. New questions always get a fresh answer.
 
+- Ask: the keyboard no longer pops up by itself when you open Ask or tap New question; it opens only when you tap the text field, and closes after you send so the answer is in view.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
