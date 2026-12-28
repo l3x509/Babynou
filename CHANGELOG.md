@@ -44,6 +44,8 @@ Changes since the 1.0 build:
 
 - Ask: 10 more built-in answers under the topic tiles (each with AAP/CDC/Nemours sources): hunger and fullness cues, starting solids, water, safe sleep, swaddling, pacifiers, constipation, taking a temperature, umbilical cord care, and jaundice. Feeding now has 8 questions, Sleep 5, Diapers 5 and Health 7.
 
+- Home header: Weight and Height now show how old the reading is ("today", "5 d ago", "4 wk ago"). Past 3 weeks it turns amber so it's clear it's time for a new measurement; with none yet it says "add one".
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
