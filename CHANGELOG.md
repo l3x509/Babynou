@@ -23,6 +23,13 @@ Changes since the 1.0 build:
 - Opening the app: a signed-in parent now sees their own log straight away (from this phone's copy) while the app checks the connection, instead of the sample data for a moment.
 - Sample data: a sleep that is still going on shows as "Sleeping" with a running timer (it used to say "Awake 0m, woke just now" at night).
 
+- Free accounts keep their whole history (it used to be the last 3 days). Premium sells insights, not access to your own records.
+- Homepage for visitors: signed-out web visitors see what Babynou is (Track · Share · Understand, Start free, Google Play button once `playUrl` is set in config.js, privacy line) above the sample log. Search and link-preview tags added.
+- Share a summary (Premium): from Right now (share icon) or While you were away (Share), a plain-text handoff for the last 3, 6 or 12 hours or today: feeds, sleep, diapers, medicine, temperature, pumping, notes.
+- Ask: personal answers show what they were based on ("Based on the last 7 days of the log: 40 feeds · 30 diapers · …") and a "Worth asking your pediatrician" tag when the answer points to the doctor.
+- Edit history: when someone changes an entry by hand, the log shows "edited by …" and the entry shows "Added by Ayelle · edited by Dulex, 3:10 PM".
+- Private usage counts for the owner: migrations/006-usage-counts.sql (sign-ups, first log, active families, invites, week-1 retention, Ask use). Nothing leaves your database.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
@@ -30,6 +37,8 @@ Changes since the 1.0 build:
 > • Premium: a countdown for prepared formula bottles, so you know when to toss them.
 > • Premium: a Milk stash tile on Home shows how much milk you have saved.
 > • Two new icon styles: Outline and Stickers.
+> • Your whole history is free to see, and others' edits are labeled.
+> • Premium: share a summary of the last few hours with your partner or sitter.
 > • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
