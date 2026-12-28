@@ -34,6 +34,8 @@ Changes since the 1.0 build:
 
 - Ask: a **New question** button (stays at the top while you scroll) clears the conversation and goes back to the suggestions. Tapping the Ask tab again does the same.
 
+- Ask: **Your recent questions** at the top of Ask shows the last 5 questions. Tap one to read the answer again (it doesn't use a question), or tap "Ask again with the latest log" for a new answer. Saved on the device only, with a Clear history button. New questions always get a fresh answer.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
@@ -44,6 +46,7 @@ Changes since the 1.0 build:
 > • Your whole history is free to see, and others' edits are labeled.
 > • Premium: share a summary of the last few hours with your partner or sitter.
 > • New "By the numbers": every diaper, bottle and nap since day one, plus records.
+> • Ask keeps your recent questions and answers so you can read them again.
 > • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
