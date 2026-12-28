@@ -70,7 +70,10 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 500, system: RULES, messages }),
+    // Haiku 5.5 thinks by default, and thinking counts toward max_tokens. Short, plain answers don't need it:
+    // with it on, a 500-token cap could be spent on thinking and leave no answer.
+    body: JSON.stringify({ model: MODEL, max_tokens: 1024, system: RULES, messages,
+      thinking: { type: "disabled" }, output_config: { effort: "low" } }),
   });
   if (!r.ok) {
     console.error("Anthropic API error", r.status, await r.text());
@@ -78,5 +81,9 @@ Deno.serve(async (req) => {
   }
   const out = await r.json();
   const answer = (out.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("\n").trim();
+  if (!answer) {
+    console.error("Empty answer", out.stop_reason, JSON.stringify(out.usage || {}));
+    return json({ error: "Couldn't get an answer right now. Try again in a minute." }, 502);
+  }
   return json({ answer, remaining });
 });
