@@ -38,6 +38,8 @@ Changes since the 1.0 build:
 
 - Ask: the keyboard no longer pops up by itself when you open Ask or tap New question; it opens only when you tap the text field, and closes after you send so the answer is in view.
 
+- Ask: the suggested questions are now the 5 baby questions parents search for most: crying, how much to feed, how much a newborn should sleep, spit-up after feeding, and diaper rash. New built-in answers (free, instant, with AAP/Nemours/Nationwide Children's sources) for crying, newborn sleep and diaper rash. Built-in answers now match more reliably (longer phrases win).
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
