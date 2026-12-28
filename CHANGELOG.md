@@ -42,6 +42,8 @@ Changes since the 1.0 build:
 
 - Ask: new layout. The question box (with voice) is at the top. Four topic tiles (Feeding · Sleep · Diapers · Health) open short lists of built-in answers. Riyah's log questions are one swipeable row with See all, and Recent shows the last 2 questions with See all. Back to topics returns from any answer.
 
+- Ask: 10 more built-in answers under the topic tiles (each with AAP/CDC/Nemours sources): hunger and fullness cues, starting solids, water, safe sleep, swaddling, pacifiers, constipation, taking a temperature, umbilical cord care, and jaundice. Feeding now has 8 questions, Sleep 5, Diapers 5 and Health 7.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
