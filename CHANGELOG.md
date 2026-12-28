@@ -50,18 +50,16 @@ Changes since the 1.0 build:
 
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
-> • Nursing now shows in pink, so it's easy to tell apart from bottles.
-> • Home now shows sleep: how long she's been awake, her last nap and total sleep, next to feeds and diapers.
-> • Premium: a countdown for prepared formula bottles, so you know when to toss them.
-> • Premium: a Milk stash tile on Home shows how much milk you have saved.
-> • Two new icon styles: Outline and Stickers.
-> • Your whole history is free to see, and others' edits are labeled.
-> • Premium: share a summary of the last few hours with your partner or sitter.
-> • New "By the numbers": every diaper, bottle and nap since day one, plus records.
-> • Ask keeps your recent questions and answers so you can read them again.
-> • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
+> • New Ask: topic tiles with more trusted answers, and your recent questions saved.
+> • Home shows sleep next to feeds and diapers.
+> • By the numbers: every diaper, bottle and nap since day one.
+> • Share an editable summary of the last few hours with a partner or sitter.
+> • Formula countdown and a Milk stash tile.
+> • Log nursing in two taps, with a side-switch reminder.
+> • Opens straight to your log, faster.
+> • Pink for nursing, two new icon styles, and many fixes.
 
-**To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
+**To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 2 / `versionName` 1.1 are already set in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
 ## Released
 

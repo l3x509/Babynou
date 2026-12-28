@@ -12,7 +12,7 @@ const S=[
  ['2-log.png','Log it in one tap','Bottles from the stash come out of it automatically.','#eefaf4','#bfe8d4','#258a63'],
  ['7-week.png','Today or the whole week','Switch to 7-day averages and see her rhythm.','#fff1ea','#f6c9b6','#c9543f'],
  ['4-trends.png','See the patterns','Feeds, milk and diapers over days and weeks.','#241d33','#3a2f55','#b89cf0'],
- ['6-ask.png','Answers you can trust','Built on pediatric guidance, using your baby’s own log.','#fff1f6','#f8cfe0','#c94a80'],
+ ['6-ask.png','Answers you can trust','Pediatric guidance by topic, plus questions about your baby’s own log.','#fff1f6','#f8cfe0','#c94a80'],
  ['5-growth.png','Growth and checkups','Weight and height with the WHO reference line, plus every visit.','#eef6fd','#c4dff4','#2f7fc4'],
 ];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});

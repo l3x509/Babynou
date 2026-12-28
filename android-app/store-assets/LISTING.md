@@ -15,7 +15,7 @@ Limits: app name 30 characters, short description 80, full description 4,000.
 Graphics in this folder:
 - `play-icon-512.png`: app icon, 512 × 512
 - `feature-graphic.png`: 1024 × 500
-- `screenshots/`: eight captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Classic tiles Home, 3 Milk stash, 4 Logging a bottle, 5 Week view, 6 Trends (dark), 7 Ask Babynou, 8 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
+- `screenshots/`: eight captioned phone screenshots, 1080 × 1920, in upload order: 1 Home (Right now), 2 Classic tiles Home, 3 Milk stash, 4 Logging a bottle, 5 Week view, 6 Trends (dark), 7 Ask Babynou (topic tiles), 8 Growthnou, 8 Growth. They use a fictional 3-week-old ("Ava"). Rebuilt Nov 27 from the current app (`tools/shots.js` then `tools/compose.js`).
 
 ---
 
@@ -46,6 +46,7 @@ SHARED WITH ANYONE WHO HELPS (OPTIONAL)
 • Every entry shows who logged it.
 • "While you were away" shows what your family logged since you last looked.
 • Give someone view-only access when they only need to look.
+• Share a summary of the last 6, 12, 24 or 48 hours with a partner or sitter, and edit it before you send.
 
 SEE WHAT'S COMING UP
 • The next nap window, based on typical awake times for your baby's age.
@@ -63,6 +64,7 @@ UNDERSTAND THE PATTERNS
 • 7, 14 and 30-day charts for sleep, feeds, milk and diapers.
 • Growth charts with the WHO median as a reference line.
 • A teeth chart based on the American Dental Association's timeline.
+• By the numbers: every diaper, bottle and nap since day one, plus records like her longest sleep.
 
 MILK STASH, REMINDERS AND REPORTS
 • Track pumped milk in the fridge and freezer, oldest first, with use-by dates.
@@ -83,8 +85,9 @@ YOUR DATA, YOUR CALL
 • Delete your account any time, in the app or on the web.
 
 ASK BABYNOU
-• Ask questions like "Is she getting enough milk?" and get answers from trusted pediatric sources.
-• Personal answers look at your baby's recent feeds and diapers.
+• Instant answers by topic (feeding, sleep, diapers, health) from trusted pediatric sources: crying, how much to feed, spit-up, diaper rash, fever, safe sleep and more.
+• Ask about your own baby, like "Is she getting enough milk?", and get an answer based on her last 7 days (you choose whether to allow it).
+• Your recent questions are saved, so you can read the answers again.
 • Urgent symptoms always point you to 911 or your pediatrician first.
 
 Babynou is a log, not medical advice. Nap windows, growth reference lines and fever notes are general information from public sources (Cleveland Clinic, the World Health Organization, the American Academy of Pediatrics, the American Dental Association). Always follow your pediatrician's guidance.
@@ -104,7 +107,7 @@ Babynou is a log, not medical advice. Nap windows, growth reference lines and fe
 **Data safety:**
 - Data collected: Personal info → Email address, Name (the family display name; from Google if the parent uses "Continue with Google") · Health and fitness → Health info (the baby's logs) · Photos and videos → Photos (optional: milestone and profile photos the parent adds). None of it is used for ads or analytics.
 - Purpose: App functionality and Account management.
-- Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Babynou sends the question and a log summary (no names or email) to Anthropic only when a parent asks for a personal answer.
+- Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Babynou sends the question and a log summary (no names or email) to Anthropic only after the parent taps Allow on the in-app consent screen, and only when they ask for a personal answer. It can be turned off in Settings → Data and backup.
 - Encrypted in transit: Yes.
 - Users can request deletion: Yes, in the app and at the account deletion URL above.
 

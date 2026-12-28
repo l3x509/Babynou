@@ -8,7 +8,7 @@ const NOW=new Date('2026-11-03T15:10:00-05:00').getTime(); const DATA=require('.
 (async()=>{const b=await chromium.launch();const errs=[];
 const shot=async(name,{theme='peach',dark=false,icons='soft',view='today',act,scroll,rn,layout}={})=>{
  const ctx=await b.newContext({viewport:{width:390,height:720},deviceScaleFactor:3,timezoneId:'America/New_York',colorScheme:dark?'dark':'light'});
- await ctx.addInitScript(([p,d])=>{try{localStorage.setItem('nestling.prefs',JSON.stringify(p));localStorage.setItem('nestling.v1',JSON.stringify(d));}catch(e){}},[{theme,icons,appearance:dark?'dark':'light',rnRange:rn||'24h',stashOpen:true,...(layout?{homeLayout:layout}:{})},DATA]);
+ await ctx.addInitScript(([p,d])=>{try{localStorage.setItem('nestling.prefs',JSON.stringify(p));localStorage.setItem('nestling.v1',JSON.stringify(d));}catch(e){}},[{theme,icons,appearance:dark?'dark':'light',rnRange:rn||'24h',stashOpen:true,aiOK:1,...(layout?{homeLayout:layout}:{})},DATA]);
  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({contentType:'text/css',body:fontCss}));await ctx.route(/fonts\.gstatic|cdn\.jsdelivr/,r=>r.fulfill({body:''}));
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));await p.clock.install({time:NOW});await p.goto('http://localhost:8796/');await p.waitForTimeout(500);
  if(view!=='today'){await p.click(`.tabbar [data-view=${view}]`);await p.waitForTimeout(200);}
@@ -20,7 +20,7 @@ await shot('2-log.png',{theme:'mint',act:async p=>{await p.click('.logrow [data-
 await shot('3-stash.png',{scroll:'#app .stash'});
 await shot('4-trends.png',{theme:'lullaby',dark:true,view:'history',act:async p=>{await p.click('[data-hist=trends]');await p.waitForTimeout(150);},scroll:'#app .panel:nth-of-type(2)'});
 await shot('5-growth.png',{theme:'sky',view:'health',scroll:'#app .panel'});
-await shot('6-ask.png',{theme:'cotton',view:'ask',act:async p=>{await p.fill('#askQ','Is she getting enough milk?');await p.click('#askForm button[type=submit]');await p.waitForTimeout(600);}});
+await shot('6-ask.png',{theme:'cotton',view:'ask',act:async p=>{await p.click('.atile >> nth=0');await p.waitForTimeout(200);await p.click('[data-act=askFaq] >> nth=0');await p.waitForTimeout(200);await p.click('[data-act=askReset]');await p.waitForTimeout(200);}});
 await shot('7-week.png',{rn:'7d',theme:'peach'});
 await shot('8-simple.png',{theme:'sky',layout:'classic'});
 console.log('errors',errs);srv.close();await b.close();})();
