@@ -2152,10 +2152,10 @@ function summaryText(from, now=Date.now()){
 }
 function openShareSummary(from){
   if(!isPremium()){ openPaywall('handoff'); return; }
-  const now=Date.now(), opts=[['3h',now-3*HR],['6h',now-6*HR],['12h',now-12*HR],['today',startOfDay(now)]];
+  const now=Date.now(), opts=[['6h',now-6*HR],['12h',now-12*HR],['24h',now-24*HR],['48h',now-48*HR],['today',startOfDay(now)]];
   if(from==null) from=now-6*HR;
   const txt=summaryText(from,now);
-  openModal(`<h3>Share a summary</h3><div class="form"><div class="chips" role="group" aria-label="Since">${opts.map(([k,t])=>`<button type="button" class="chip" data-act="sumRange" data-from="${t}" aria-pressed="${Math.abs(t-from)<MIN}">${k==='today'?'Today':'Last '+k}</button>`).join('')}</div>
+  openModal(`<h3>Share a summary</h3><div class="form"><div class="chips" role="group" aria-label="Since">${opts.map(([k,t])=>`<button type="button" class="chip" data-act="sumRange" data-from="${t}" aria-pressed="${Math.abs(t-from)<MIN}">${k==='today'?'Today':k}</button>`).join('')}</div>
     <pre class="sumtxt" id="sumTxt">${esc(txt)}</pre><p class="note">Only what was logged. Edit it before sending if you like.</p>
     <div class="actions"><div class="r"><button type="button" class="btn ghost" data-close="1">Close</button><button type="button" class="btn primary" data-act="shareText" data-text="${esc(txt)}">Share</button></div></div></div>`);
 }
