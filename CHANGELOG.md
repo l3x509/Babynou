@@ -32,6 +32,8 @@ Changes since the 1.0 build:
 
 - History → Trends: "Typical day" is replaced by **By the numbers**: total diapers (wet · dirty · both), feeds (about N a day), milk by bottle (in gallons/liters), nursing, sleep and pumping since day one; records (longest sleep, biggest bottle, most diapers in a day); "Who logged" bars for shared logs; the next round number ("Diaper #100 is 32 away"); and a Share button.
 
+- Ask: a **New question** button (stays at the top while you scroll) clears the conversation and goes back to the suggestions. Tapping the Ask tab again does the same.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
