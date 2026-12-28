@@ -30,6 +30,8 @@ Changes since the 1.0 build:
 - Edit history: when someone changes an entry by hand, the log shows "edited by …" and the entry shows "Added by Ayelle · edited by Dulex, 3:10 PM".
 - Private usage counts for the owner: migrations/006-usage-counts.sql (sign-ups, first log, active families, invites, week-1 retention, Ask use). Nothing leaves your database.
 
+- History → Trends: "Typical day" is replaced by **By the numbers**: total diapers (wet · dirty · both), feeds (about N a day), milk by bottle (in gallons/liters), nursing, sleep and pumping since day one; records (longest sleep, biggest bottle, most diapers in a day); "Who logged" bars for shared logs; the next round number ("Diaper #100 is 32 away"); and a Share button.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
@@ -39,6 +41,7 @@ Changes since the 1.0 build:
 > • Two new icon styles: Outline and Stickers.
 > • Your whole history is free to see, and others' edits are labeled.
 > • Premium: share a summary of the last few hours with your partner or sitter.
+> • New "By the numbers": every diaper, bottle and nap since day one, plus records.
 > • Premium: log a nursing session in two taps, see which side to start on, and get a reminder to switch sides.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. Raise `versionCode` and `versionName` in `android/app/build.gradle`, build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
