@@ -40,6 +40,8 @@ Changes since the 1.0 build:
 
 - Ask: the suggested questions are now the 5 baby questions parents search for most: crying, how much to feed, how much a newborn should sleep, spit-up after feeding, and diaper rash. New built-in answers (free, instant, with AAP/Nemours/Nationwide Children's sources) for crying, newborn sleep and diaper rash. Built-in answers now match more reliably (longer phrases win).
 
+- Ask: new layout. Three tabs (Popular · Riyah's log ✦ · Recent) show short tappable lists instead of a wall of pills; Popular lists the top 5 questions plus the other built-in answers. The text box for your own question (with a voice button) stays at the bottom, above the tab bar, while you scroll.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • Nursing now shows in pink, so it's easy to tell apart from bottles.
