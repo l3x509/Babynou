@@ -25,7 +25,7 @@ Changes since the 1.0 build:
 
 - Free accounts keep their whole history (it used to be the last 3 days). Premium sells insights, not access to your own records.
 - Homepage for visitors: signed-out web visitors see what Babynou is (Track · Share · Understand, Start free, Google Play button once `playUrl` is set in config.js, privacy line) above the sample log. Search and link-preview tags added.
-- Share a summary (Premium): from Right now (share icon) or While you were away (Share), a plain-text handoff for the last 6, 12, 24 or 48 hours or today: feeds, sleep, diapers, medicine, temperature, pumping, notes.
+- Share a summary (Premium): from Right now (share icon) or While you were away (Share), a plain-text handoff for the last 6, 12, 24 or 48 hours or today: feeds, sleep, diapers, medicine, temperature, pumping, notes. The text can be edited right there before sharing, and there is a Copy button.
 - Ask: personal answers show what they were based on ("Based on the last 7 days of the log: 40 feeds · 30 diapers · …") and a "Worth asking your pediatrician" tag when the answer points to the doctor.
 - Edit history: when someone changes an entry by hand, the log shows "edited by …" and the entry shows "Added by Ayelle · edited by Dulex, 3:10 PM".
 - Private usage counts for the owner: migrations/006-usage-counts.sql (sign-ups, first log, active families, invites, week-1 retention, Ask use). Nothing leaves your database.
