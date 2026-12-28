@@ -1491,7 +1491,7 @@ function openAsk(first){
     <form id="askForm" class="askform"><input id="askQ" maxlength="500" autocomplete="off" placeholder="Ask about ${esc(state.profile?.name||'your baby')}…"><button class="btn primary" type="submit">Ask</button></form>
     <p class="note" style="margin:8px 0 0">General information, not medical advice. In an emergency, call 911.</p>
     <div class="actions"><div class="r"><button type="button" class="btn ghost" data-close="1">Close</button></div></div>`);
-  renderAsk(); if(first) askSend(first); else document.getElementById('askQ')?.focus();
+  renderAsk(); if(first) askSend(first);
 }
 function fmtAnswer(t){ return esc(t).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join(''); }
 // What a personal answer was based on: the same 7 days the request sends, in plain counts.
@@ -3291,7 +3291,7 @@ document.addEventListener('click', async ev=>{
   if(t.dataset.close){ closeModal(); return; }
   if(t.dataset.mstab){ state.msTab=+t.dataset.mstab; render(); document.getElementById('msPanel')?.scrollIntoView({block:'nearest'}); return; }
   if(t.dataset.hist){ state.histTab=t.dataset.hist; render(); return; }
-  if(t.dataset.view){ if(t.dataset.view==='settings') state.setSec=null; if(t.dataset.view==='ask' && state.view==='ask' && t.closest('.tabbar')) state.ask=state.ask.filter(m=>m.kind==='thinking'); state.view=t.dataset.view; render(); window.scrollTo(0,0); if(state.view==='ask') document.getElementById('askQ')?.focus({preventScroll:true}); return; }
+  if(t.dataset.view){ if(t.dataset.view==='settings') state.setSec=null; if(t.dataset.view==='ask' && state.view==='ask' && t.closest('.tabbar')) state.ask=state.ask.filter(m=>m.kind==='thinking'); state.view=t.dataset.view; render(); window.scrollTo(0,0); return; }
   if(t.dataset.new){ if(state.canWrite) openEntry(t.dataset.new, null, t.dataset.kind); return; }
   if(t.dataset.edit){ const e=state.entries.find(x=>x.id===t.dataset.edit); if(e) openEntry(e.type,e); return; }
   if(t.dataset.day){ state.selDay=+t.dataset.day; state.filter='all'; render(); if(matchMedia('(max-width:820px)').matches) document.getElementById('dayDetail')?.scrollIntoView({block:'start',behavior:'smooth'}); return; }
@@ -3366,7 +3366,7 @@ document.addEventListener('click', async ev=>{
   else if(a==='install' && installEvt){ installEvt.prompt(); try{ await installEvt.userChoice; }catch(err){} installEvt=null; render(); }
   else if(a==='rnRange'){ prefs.rnRange=t.dataset.r; savePrefs(); render(); }
   else if(a==='shareSummary'){ openShareSummary(t.dataset.from?+t.dataset.from:null); }
-  else if(a==='askReset'){ state.ask=[]; renderAsk(); window.scrollTo(0,0); document.getElementById('askQ')?.focus({preventScroll:true}); }
+  else if(a==='askReset'){ state.ask=[]; renderAsk(); window.scrollTo(0,0); }
   else if(a==='sumRange'){ openShareSummary(+t.dataset.from); }
   else if(a==='copySum'){ const el=document.getElementById('sumTxt'), v=el?.value||''; try{ await navigator.clipboard.writeText(v); toast('Summary copied'); }catch(err){ el&&el.select(); } }
   else if(a==='shareText'){ const v=t.dataset.src?(document.getElementById(t.dataset.src)?.value||''):(t.dataset.text||''); try{ if(navigator.share){ await navigator.share({text:v}); return; } }catch(err){ if(err&&err.name==='AbortError') return; } try{ await navigator.clipboard.writeText(v); toast('Summary copied'); }catch(err){ openModal(`<h3>Share summary</h3><div class="form"><label class="field"><span>Select and copy</span><textarea id="copyBox" readonly>${esc(v)}</textarea></label><div class="actions"><div class="r"><button type="button" class="btn primary" data-close="1">Done</button></div></div></div>`); const b=document.getElementById('copyBox'); b.focus(); b.select(); } }
@@ -3597,7 +3597,7 @@ document.addEventListener('submit', async ev=>{
     catch(e){ toast('Couldn’t save your name. Try again.'); }
   }
   if(f.id==='sumsForm'){ const order=sumCatalog(Date.now()).map(c=>c[0]); prefs.sums=checkedSums().sort((a,b)=>order.indexOf(a)-order.indexOf(b)); savePrefs(); closeModal(); render(); toast('Today so far updated'); return; }
-  if(f.id==='askForm'){ const el=document.getElementById('askQ'); const q=el.value; el.value=''; askSend(q); return; }
+  if(f.id==='askForm'){ const el=document.getElementById('askQ'); const q=el.value; el.value=''; el.blur(); askSend(q); return; }
   if(f.id==='toothForm'){ const k=f.dataset.key; const nt={...state.teeth,[k]:{date:val('t_date')}}; closeModal(); await safe(()=>store.setTeeth(nt),'Tooth saved'); }
 });
 
