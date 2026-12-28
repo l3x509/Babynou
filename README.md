@@ -146,7 +146,7 @@ Premium is one subscription per baby log: whoever subscribes unlocks it for ever
 
 Free (kept to the essentials): logging feeds (breast and bottle), diapers, sleep, temperature, medicine and jaundice checks; all of the history; medicine dose reminders; sharing with one coparent; safety alerts (fever, jaundice, poop color); the Ask guide's common questions. Premium: every other entry type (pumping and milk stash, growth, solids, tummy time, spit-ups, vitals, doctor visits, vaccines, potty, moments), full history, trends and "Getting enough?", the Health hub (growth and percentiles, checkup schedule, milestones and teeth), feed, vitamin D and appointment reminders, photos on entries, doctor report PDF, pattern alerts, health trend charts, quick and voice add, personal Ask answers and the 10 log questions, "While you were away", unlimited caregivers and babies, milestone timeline and monthly recap, upright timer, bottle prep, home-screen widget, all themes, CSV export. Change the free list in `FREE_TYPES` and `FREE_DAYS` in `index.html`.
 
-**Turn Premium on or off for someone by hand** (testers, friends, a refund, a promo): run `migrations/005-premium-switch.sql`, `006-usage-counts.sql` once. Then open **Table Editor → premium_access**, find their email, and tick or untick **premium**. Every account has a row, and new sign-ups are added automatically. The person and everyone on their baby logs get Premium the next time the app opens. Put a date in **ends** for a free month or a trial: Premium turns itself off after that day. Leave it empty to keep it on until you untick it. The `note` column is for your own reminders ("tester", "free year").
+**Turn Premium on or off for someone by hand** (testers, friends, a refund, a promo): run `migrations/005-premium-switch.sql` once. Then open **Table Editor → premium_access**, find their email, and tick or untick **premium**. Every account has a row, and new sign-ups are added automatically. The person and everyone on their baby logs get Premium the next time the app opens. Put a date in **ends** for a free month or a trial: Premium turns itself off after that day. Leave it empty to keep it on until you untick it. The `note` column is for your own reminders ("tester", "free year").
 
 Paid subscriptions need nothing from you: each renewal extends Premium, and when someone cancels or a payment fails, it turns off at the end of the time they paid for. This switch sits on top of paid subscriptions: unticking it never cancels anyone's Google Play subscription.
 
@@ -170,6 +170,8 @@ Subscribing happens in the Android app. On the web, Premium works once someone i
 ## Database updates
 
 If you set up Supabase before November 1, 2026, run the migrations you haven't run yet in the SQL Editor, in order: `migrations/002-account-deletion.sql` (account deletion), `migrations/003-ask.sql` (Ask Babynou), then `migrations/004-premium-photos.sql` (Premium and photos), then `migrations/005-premium-switch.sql` (Premium on/off switch). A new setup gets all of them from `schema.sql` automatically.
+
+**Usage counts (private, no tracking):** run `migrations/006-usage-counts.sql` once. Then, any time, in the SQL Editor: `select * from usage_counts;` for the totals (sign-ups, sign-up to first log, active families today and this week, shared logs, invites accepted, families still active after week 1, Ask use, Premium accounts) and `select * from usage_by_day;` for the last 30 days. Only you can read them; the app and its users can't.
 
 ## Android app
 
