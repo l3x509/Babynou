@@ -136,8 +136,15 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .sq.st-toy,.ic.st-toy,.mini.st-toy{background:var(--c)!important;color:#fff!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.12)}
 .sq.st-toy{border-radius:18px!important}.st-toy svg{stroke-width:2.6}.st-toy svg *:not([fill="currentColor"]){fill:#fff;fill-opacity:.25}
 /* Bath bubbles: round, glossy and see-through */
-.sq.st-bath,.ic.st-bath,.mini.st-bath{border-radius:50%!important;color:color-mix(in srgb,var(--c) 82%,var(--ink))!important;background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 9%),radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 12%,var(--surface)) 0 52%,color-mix(in srgb,var(--c) 42%,var(--surface)) 100%)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent),0 2px 6px color-mix(in srgb,var(--c) 25%,transparent)}
+.sq.st-bath,.ic.st-bath,.mini.st-bath{border-radius:50%!important;color:color-mix(in srgb,var(--c) 82%,var(--ink))!important;background:radial-gradient(circle at var(--hx,31%) var(--hy,27%),rgba(255,255,255,.95) 0 var(--hs,8%),rgba(255,255,255,0) calc(var(--hs,8%) + 1%)),radial-gradient(circle at var(--hx2,70%) var(--hy2,72%),rgba(255,255,255,.7) 0 3.5%,rgba(255,255,255,0) 4.5%),radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 12%,var(--surface)) 0 52%,color-mix(in srgb,var(--c) 42%,var(--surface)) 100%)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent),0 2px 6px color-mix(in srgb,var(--c) 25%,transparent)}
 .st-bath svg{stroke-width:2.3}
+/* Each bubble catches the light in a different spot: the shine moves with the bubble's (or its tile's) position in the row */
+.st-bath:nth-child(7n+2),:nth-child(7n+2)>.st-bath{--hx:69%;--hy:24%;--hs:7%;--hx2:27%;--hy2:70%}
+.st-bath:nth-child(7n+3),:nth-child(7n+3)>.st-bath{--hx:25%;--hy:64%;--hs:9%;--hx2:74%;--hy2:30%}
+.st-bath:nth-child(7n+4),:nth-child(7n+4)>.st-bath{--hx:62%;--hy:74%;--hs:6.5%;--hx2:24%;--hy2:26%}
+.st-bath:nth-child(7n+5),:nth-child(7n+5)>.st-bath{--hx:46%;--hy:19%;--hs:8.5%;--hx2:78%;--hy2:58%}
+.st-bath:nth-child(7n+6),:nth-child(7n+6)>.st-bath{--hx:22%;--hy:40%;--hs:7.5%;--hx2:66%;--hy2:80%}
+.st-bath:nth-child(7n),:nth-child(7n)>.st-bath{--hx:77%;--hy:48%;--hs:8%;--hx2:34%;--hy2:20%}
 /* Crayon: hand-drawn wobbly lines on cream paper */
 .sq.st-crayon,.ic.st-crayon,.mini.st-crayon{background:color-mix(in srgb,var(--c) 13%,var(--surface))!important;color:color-mix(in srgb,var(--c) 92%,var(--ink))!important;box-shadow:none;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:16px 20px 15px 21px/20px 15px 21px 16px!important}
 .st-crayon svg{stroke-width:2.5;filter:url(#crayonF)}.st-crayon svg *:not([fill="currentColor"]){fill:color-mix(in srgb,var(--c) 28%,transparent)}

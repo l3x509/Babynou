@@ -50,7 +50,7 @@ Changes since the 1.0 build:
 
 - **Package name changed to `com.babynou.app`** (was `app.lexcellent.bebenou`) before the first Play release. This is a new Play app entry. If Google sign-in is set up for Android, make new Android OAuth clients for `com.babynou.app` (README → Sign in with Google), and use `com.babynou.app` in RevenueCat.
 
-- Three playful themes: **Sunny Playroom** (sky blue, toy-box primaries), **Bubble Bath** (aqua, bubblegum pink, lemon) and **Crayon Box** (bold colors on cream paper). Unlike the other themes, they also recolor the entry types, in light and dark. Three matching icon styles: **Toy blocks**, **Bath bubbles** and **Crayon** (hand-drawn wobbly lines). Settings → Appearance.
+- Three playful themes: **Sunny Playroom** (sky blue, toy-box primaries), **Bubble Bath** (aqua, bubblegum pink, lemon) and **Crayon Box** (bold colors on cream paper). Unlike the other themes, they also recolor the entry types, in light and dark. Three matching icon styles: **Toy blocks**, **Bath bubbles** (each bubble catches the light in a different spot) and **Crayon** (hand-drawn wobbly lines). Settings → Appearance.
 
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
