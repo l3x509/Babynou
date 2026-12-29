@@ -75,8 +75,10 @@ MILK STASH, REMINDERS AND REPORTS
 • Works offline and syncs when you're back online.
 
 MAKE IT YOURS
-• Eight warm themes, each with a light and dark version, plus a dim night mode for 3 AM feeds.
-• Five icon styles, including emoji.
+• Add your baby's photo to the top of Home, shared with the family.
+• A card each month ("2 months") with a photo and the month in numbers, ready to share.
+• Eleven themes, including three playful ones (Sunny Playroom, Bubble Bath, Crayon Box), each with a light and dark version, plus a dim night mode for 3 AM feeds.
+• Ten icon styles, from classic lines to toy blocks, bubbles, crayon and emoji.
 • Arrange the log tiles in the order you use them.
 
 YOUR DATA, YOUR CALL
@@ -105,7 +107,7 @@ Babynou is a log, not medical advice. Nap windows, growth reference lines and fe
 **Target audience and content:** 18 and over only. The app is for parents and caregivers; children don't use it. This keeps it out of the Families program.
 
 **Data safety:**
-- Data collected: Personal info → Email address, Name (the family display name; from Google if the parent uses "Continue with Google") · Health and fitness → Health info (the baby's logs) · Photos and videos → Photos (optional: milestone and profile photos the parent adds). None of it is used for ads or analytics.
+- Data collected: Personal info → Email address, Name (the family display name) · Health and fitness → Health info (the baby's logs) · Photos and videos → Photos (optional: milestone photos and the baby's photo the parent adds) · App activity → Other user-generated content (optional: notes, questions typed into Ask). None of it is used for ads or analytics.
 - Purpose: App functionality and Account management.
 - Shared with third parties: No (Supabase and Anthropic are service providers processing data on our behalf, which Play doesn't count as sharing). Ask Babynou sends the question and a log summary (no names or email) to Anthropic only after the parent taps Allow on the in-app consent screen, and only when they ask for a personal answer. It can be turned off in Settings → Data and backup.
 - Encrypted in transit: Yes.
