@@ -1,6 +1,6 @@
 # Babynou Android app
 
-The Android app is the same web app from the repo root, packaged with [Capacitor](https://capacitorjs.com) 8. Package name: `app.lexcellent.bebenou`.
+The Android app is the same web app from the repo root, packaged with [Capacitor](https://capacitorjs.com) 8. Package name: `com.babynou.app`.
 
 Store listing text, graphics and Play Console answers are in `store-assets/LISTING.md`.
 
@@ -83,4 +83,4 @@ Weekend checklist, in order. Details for each Supabase step are in the main READ
 update premium_access set premium = true, note = 'launch family' where premium = false;
 ```
 
-**Name: Babynou** (babynou.com). The package stays `app.lexcellent.bebenou` (users never see it, and it can't change after the first upload). Code names like `BebenouWidget` and the RevenueCat entitlement `bebenou_premium` stay as they are.
+**Name: Babynou** (babynou.com). The package is `com.babynou.app` (changed from `app.lexcellent.bebenou` before the first Play release; it can't change after the first upload). Code names like `BebenouWidget` and the RevenueCat entitlement `bebenou_premium` stay as they are.

@@ -1,4 +1,4 @@
-package app.lexcellent.bebenou;
+package com.babynou.app;
 
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;

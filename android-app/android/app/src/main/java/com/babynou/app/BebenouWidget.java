@@ -1,4 +1,4 @@
-package app.lexcellent.bebenou;
+package com.babynou.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

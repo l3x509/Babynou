@@ -132,7 +132,7 @@ The reset link opens the web app, which asks for a new password. The new passwor
 1. **Google Cloud Console** (console.cloud.google.com), one project for everything:
    - APIs & Services → OAuth consent screen: app name Babynou, support email, logo, and the privacy policy link (`https://babynou.com/privacy.html`). Scopes: email, profile, openid. Publish the app (move it out of Testing).
    - Credentials → Create OAuth client ID → **Web application**. Authorized redirect URI: `https://gdjcmrzfdrqqqmveldii.supabase.co/auth/v1/callback`. Copy the client ID and secret.
-   - Credentials → Create OAuth client ID → **Android**, package `app.lexcellent.bebenou`, with the SHA-1 of your upload key. Make a second Android client with the SHA-1 from Play Console → Test and release → App integrity → **App signing key certificate**. Without the Play one, Google sign-in fails for people who install from the Play Store.
+   - Credentials → Create OAuth client ID → **Android**, package `com.babynou.app`, with the SHA-1 of your upload key. Make a second Android client with the SHA-1 from Play Console → Test and release → App integrity → **App signing key certificate**. Without the Play one, Google sign-in fails for people who install from the Play Store.
 2. **Supabase → Authentication → Sign In / Providers → Google:** turn it on. Paste the Web client ID and secret. In **Client IDs**, list the Web client ID and both Android client IDs, separated by commas. Leave "Skip nonce checks" off.
 3. **Supabase → Authentication → URL Configuration:** the Redirect URLs from the password reset step cover the website.
 4. **config.js:** set `googleWebClientId` to the **Web** client ID, not an Android one.
@@ -154,7 +154,7 @@ Sample data and self-hosted logs show every feature. To open everything for ever
 
 1. **Run `migrations/004-premium-photos.sql`** in the SQL Editor. It adds the premium fields (only the server can change them) and creates the private `photos` bucket with its access rules.
 2. **Google Play Console** → your app → Monetize → Subscriptions: create a subscription (for example `bebenou_premium`) with a monthly and a yearly base plan, and add a 7-day free trial offer. Play needs an uploaded build with the billing permission first (the current Android project has it).
-3. **RevenueCat** (app.revenuecat.com): create a project, add the Android app (package `app.lexcellent.bebenou`) and connect it to Play with a service account (RevenueCat walks you through it).
+3. **RevenueCat** (app.revenuecat.com): create a project, add the Android app (package `com.babynou.app`) and connect it to Play with a service account (RevenueCat walks you through it).
    - Products: import the Play subscription.
    - Entitlements: create `premium` and attach the products.
    - Offerings: make the default offering with a Monthly and an Annual package.

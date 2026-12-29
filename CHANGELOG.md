@@ -48,6 +48,8 @@ Changes since the 1.0 build:
 
 - Ask: the first time you ask about the baby's log, a screen explains exactly what is sent to Anthropic (the Claude AI) and what isn't, with Allow / Not now. The choice can be changed in Settings → Data and backup (new "Ask Babynou" panel). Built-in answers never need it. Privacy policy updated to match. (Required by Apple's App Review guideline 5.1.2(i) for an iPhone version; good practice on Android.)
 
+- **Package name changed to `com.babynou.app`** (was `app.lexcellent.bebenou`) before the first Play release. This is a new Play app entry. If Google sign-in is set up for Android, make new Android OAuth clients for `com.babynou.app` (README → Sign in with Google), and use `com.babynou.app` in RevenueCat.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • New Ask: topic tiles with more trusted answers, and your recent questions saved.

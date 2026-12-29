@@ -1,4 +1,4 @@
-package app.lexcellent.bebenou;
+package com.babynou.app;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

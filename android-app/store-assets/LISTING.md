@@ -2,7 +2,7 @@
 
 > **Name: Babynou.** Before the first upload, have a trademark attorney run a knockout search (US and EU; mention the existing "Bebou: Baby Tracker" app) and register the domain.
 
-Package name: `app.lexcellent.bebenou` (permanent, can't be changed after the first upload)
+Package name: `com.babynou.app` (permanent, can't be changed after the first upload)
 Category: Parenting · Contains ads: No · In-app purchases: No. Version 1 launches with every feature free (`premiumOpen: true` in config.js). Premium comes in a later update.
 Privacy policy URL: https://babynou.com/privacy.html
 Account deletion URL: https://babynou.com/delete-account.html
