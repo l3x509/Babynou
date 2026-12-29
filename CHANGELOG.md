@@ -63,6 +63,11 @@ Changes since the 1.0 build:
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 2 / `versionName` 1.1 are already set in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
+## Planned for 1.2
+
+- Turn on "Continue with Google" (already built): Google Cloud OAuth consent screen + Web client + two Android clients for `com.babynou.app` (upload key SHA-1 and Play App signing key SHA-1), Supabase Google provider, then `googleWebClientId` in config.js and a new build. Steps: README → Sign in with Google.
+- Premium payments (Play subscription + RevenueCat), with an in-app heads-up before features become paid.
+
 ## Released
 
 ### 1.0 (versionCode 1), submitted to Play November 28, 2026
