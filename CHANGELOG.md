@@ -67,7 +67,7 @@ Changes since the 1.0 build:
 > • New playful themes and icon styles.
 > • Opens straight to your log, plus many fixes.
 
-**To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 2 / `versionName` 1.1 are already set in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
+**To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 3 / `versionName` 1.1 are already set (2 was used by an earlier upload) in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
 ## Planned for 1.2
 
