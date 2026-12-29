@@ -52,16 +52,18 @@ Changes since the 1.0 build:
 
 - Three playful themes: **Sunny Playroom** (sky blue, toy-box primaries), **Bubble Bath** (aqua, bubblegum pink, lemon) and **Crayon Box** (bold colors on cream paper). Unlike the other themes, they also recolor the entry types, in light and dark. Three matching icon styles: **Toy blocks**, **Bath bubbles** (each bubble catches the light in a different spot) and **Crayon** (hand-drawn wobbly lines). Settings → Appearance.
 
+- **Baby photo**: tap the round photo spot next to the baby's name on Home to add a photo. It shows as an avatar and, softly blurred and dimmed, behind the top of Home (choose which part shows and how much blur, or turn the background off). It's a hidden entry, so it syncs to everyone on the log; viewers can tap to see it. Stored in the same private photos bucket.
+- **Month cards**: on each monthiversary (for a week, up to 2 years), Home offers "Riyah is 2 months old! Make card". The card has a photo (her baby photo, a photo from that month, one picked just for the card, or none), "2 months", the date, and the month in numbers (weight, height, diapers, feeds). Made on the phone, nothing uploaded. Share or Save. Also from History → Trends → By the numbers → Month card.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
-> • New Ask: topic tiles with more trusted answers, and your recent questions saved.
-> • Home shows sleep next to feeds and diapers.
+> • New Ask: topics with more trusted answers, and your recent questions saved.
+> • Add your baby's photo to Home, and make a card each month.
 > • By the numbers: every diaper, bottle and nap since day one.
-> • Share an editable summary of the last few hours with a partner or sitter.
-> • Formula countdown and a Milk stash tile.
-> • Log nursing in two taps, with a side-switch reminder.
-> • Opens straight to your log, faster.
-> • Pink for nursing, two new icon styles, and many fixes.
+> • Share an editable summary with a partner or sitter.
+> • Sleep on Home, formula countdown, Milk stash tile, two-tap nursing.
+> • New playful themes and icon styles.
+> • Opens straight to your log, plus many fixes.
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 2 / `versionName` 1.1 are already set in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
