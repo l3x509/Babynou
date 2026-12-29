@@ -3,7 +3,7 @@
   "appName": "Babynou",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#FFF4EF"
+    "backgroundColor": "#FFFFFF"
   },
   "plugins": {
     "SocialLogin": {

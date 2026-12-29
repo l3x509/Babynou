@@ -55,6 +55,8 @@ Changes since the 1.0 build:
 - **Baby photo**: tap the round photo spot next to the baby's name on Home to add a photo. It shows as an avatar and, softly blurred and dimmed, behind the top of Home (choose which part shows and how much blur, or turn the background off). It's a hidden entry, so it syncs to everyone on the log; viewers can tap to see it. Stored in the same private photos bucket. Optional: "Also show it faintly behind the Right now card" (heavily blurred and 85–89% covered by the card color, so the numbers stay readable; the card's size and layout don't change; turned off for people who ask their phone for more contrast).
 - **Month cards**: on each monthiversary (for a week, up to 2 years), Home offers "Riyah is 2 months old! Make card". The card has a photo (her baby photo, a photo from that month, one picked just for the card, or none), "2 months", the date, and the month in numbers (weight, height, diapers, feeds). Made on the phone, nothing uploaded. Share or Save. Also from History → Trends → By the numbers → Month card.
 
+- **New logo** (parent and baby in a heart): app icon (launcher, round and adaptive icons), splash screen, Play icon and feature graphic, website favicon, home-screen icons and link preview image. The original artwork is in `store-assets/logo-source.png`.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • New Ask: topics with more trusted answers, and your recent questions saved.
