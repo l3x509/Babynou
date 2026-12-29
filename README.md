@@ -153,7 +153,7 @@ Paid subscriptions need nothing from you: each renewal extends Premium, and when
 Sample data and self-hosted logs show every feature. To open everything for everyone during testing, add `premiumOpen: true` to `config.js`.
 
 1. **Run `migrations/004-premium-photos.sql`** in the SQL Editor. It adds the premium fields (only the server can change them) and creates the private `photos` bucket with its access rules.
-2. **Google Play Console** → your app → Monetize → Subscriptions: create a subscription (for example `bebenou_premium`) with a monthly and a yearly base plan, and add a 7-day free trial offer. Play needs an uploaded build with the billing permission first (the current Android project has it).
+2. **Google Play Console** → your app → Monetize → Subscriptions: create a subscription (for example `babynou_premium`) with a monthly and a yearly base plan, and add a 7-day free trial offer. Play needs an uploaded build with the billing permission first (the current Android project has it).
 3. **RevenueCat** (app.revenuecat.com): create a project, add the Android app (package `com.babynou.app`) and connect it to Play with a service account (RevenueCat walks you through it).
    - Products: import the Play subscription.
    - Entitlements: create `premium` and attach the products.
