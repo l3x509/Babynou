@@ -57,6 +57,8 @@ Changes since the 1.0 build:
 
 - **New logo** (parent and baby in a heart): app icon (launcher, round and adaptive icons), splash screen, Play icon and feature graphic, website favicon, home-screen icons and link preview image. The original artwork is in `store-assets/logo-source.png`.
 
+- **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
+
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • New Ask: topics with more trusted answers, and your recent questions saved.
@@ -67,7 +69,7 @@ Changes since the 1.0 build:
 > • New playful themes and icon styles.
 > • Opens straight to your log, plus many fixes.
 
-**To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 3 / `versionName` 1.1 are already set (2 was used by an earlier upload) in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
+**To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 4 / `versionName` 1.1 are already set (2 and 3 were used by earlier uploads) in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
 ## Planned for 1.2
 

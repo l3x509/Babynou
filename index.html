@@ -849,7 +849,7 @@ tr:last-child td{border-bottom:0}
 "use strict";
 /* Old switch, unused. Premium is controlled by premiumOpen in config.js and by RevenueCat. */
 const CONFIG={payments:false};
-const APP_VERSION="1.0";  /* keep equal to versionName in android-app/android/app/build.gradle */
+const APP_VERSION="1.1";  /* keep equal to versionName in android-app/android/app/build.gradle */
 /* Running inside the Android app? The app build adds vendor/capacitor.js, which registers the native plugins. */
 const NATIVE=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
 const capPlugin=n=>{try{return NATIVE&&window.capacitorExports?window.capacitorExports.registerPlugin(n):null}catch(e){return null}};
@@ -1266,6 +1266,7 @@ const cloud = {
 
 const store = {
   async add(e){
+    if(state.mode!=='demo' && SHOWN(e) && !state.entries.some(x=>SHOWN(x))) countEvent('first_entry',state.mode);
     if(state.mode==='cloud') return cloud.add(e);
     e={...e}; const id=newId(); state.entries=[{id,...e},...state.entries].sort((a,b)=>b.start-a.start);
     if(state.mode==='local') local.write(); render(); return id;
@@ -1693,7 +1694,7 @@ async function askSend(q, forceAI){
   if(!forceAI) state.ask.push({kind:'me',text:q});
   const u=askUrgent(q); if(u){ state.ask.push({kind:'urgent',...u}); renderAsk(); return; }
   const f=!forceAI&&faqMatch(q);
-  if(f){ state.ask.push({kind:'faq',f,q}); ahAdd({q,faq:true}); renderAsk(); return; }
+  if(f){ state.ask.push({kind:'faq',f,q}); ahAdd({q,faq:true}); countEvent('ask','faq'); renderAsk(); return; }
   if(!aiReady()){ state.ask.push({kind:'error',text:'Personal answers need you to be signed in. Common questions about feeding, diapers, poop colors, fever, naps, checkups, teeth and growth work without signing in.'}); renderAsk(); return; }
   if(!isPremium()){ state.ask.push({kind:'error',text:'Answers that use your baby’s own log are part of Premium. Common questions about feeding, diapers, poop colors, fever, naps, checkups, teeth and growth stay free.'}); renderAsk(); openPaywall('askLog'); return; }
   if(!prefs.aiOK){ renderAsk(); openAiConsent(q); return; }
@@ -1701,7 +1702,7 @@ async function askSend(q, forceAI){
   try{
     const r=await askAI(q); state.ask=state.ask.filter(m=>m.kind!=='thinking');
     if(r.urgent) state.ask.push({kind:'urgent',level:r.urgent,text:r.answer});
-    else { const ans=(r.answer||'').trim(), used=askUsedLine(); state.ask.push({kind:'ai',text:ans||'I couldn’t come up with an answer. Try asking another way.',q,remaining:r.remaining,used}); if(ans) ahAdd({q,a:ans,used}); }
+    else { const ans=(r.answer||'').trim(), used=askUsedLine(); state.ask.push({kind:'ai',text:ans||'I couldn’t come up with an answer. Try asking another way.',q,remaining:r.remaining,used}); if(ans){ ahAdd({q,a:ans,used}); countEvent('ask','ai'); } }
   }catch(err){
     state.ask=state.ask.filter(m=>m.kind!=='thinking'); console.warn('Ask failed',err);
     const s=err?.status;
@@ -2333,12 +2334,13 @@ function openShareSummary(from){
     <div class="actions"><div class="r"><button type="button" class="btn ghost" data-close="1">Close</button><button type="button" class="btn ghost" data-act="copySum">Copy</button><button type="button" class="btn primary" data-act="shareText" data-src="sumTxt">Share</button></div></div></div>`);
 }
 function heroCard(){
+  countOnce('home_visit',visitSource());
   const play=(CFG.playUrl||'').trim();
   const pill=(ic,t,d)=>`<div class="hpt"><span class="hic">${svg(ic)}</span><b>${t}</b><span>${d}</span></div>`;
   return `<section class="hero" aria-labelledby="heroH"><h1 id="heroH">Caring for a baby takes a team.</h1>
     <p class="hsub">Babynou keeps everyone on the same page: log feeds, sleep and diapers in a tap, share one log with family and caregivers, and see what’s normal for your baby.</p>
     <div class="hpts">${pill('bottle','Track','A feed, diaper or nap in one tap, or just say it.')}${pill('family','Share','Parents, grandparents and sitters see the same log, live.')}${pill('chart','Understand','Patterns, growth charts and answers from your baby’s own log.')}</div>
-    <div class="hbtns"><button class="btn primary" data-act="setup">Start free</button>${play&&!NATIVE?`<a class="btn ghost" href="${esc(play)}" target="_blank" rel="noopener">Get it on Google Play</a>`:''}</div>
+    <div class="hbtns"><button class="btn primary" data-act="setup" data-count="start_free">Start free</button>${play&&!NATIVE?`<a class="btn ghost" href="${esc(play)}" target="_blank" rel="noopener" data-count="play_click">Get it on Google Play</a>`:''}</div>
     <p class="htrust">${svg('lock','width="14" height="14"')} Private by default: only people you invite see your baby’s log. No ads, no tracking. <a href="privacy.html">Privacy</a></p>
     <p class="hsample">Look around the sample log below, with every feature unlocked ↓</p></section>`;
 }
@@ -2594,6 +2596,7 @@ async function mcDraw(){
 async function monthCardOut(share){
   const st=mcState; if(!st?.blob) return; const nm=state.profile?.name||'Baby';
   const name=`${slugName()}-${st.n}-month${st.n===1?'':'s'}.jpg`, file=new File([st.blob],name,{type:'image/jpeg'});
+  countEvent('month_card',share?'share':'save');
   const k=(baby?.id||'local')+':'+st.n; if(!(prefs.mcDone||[]).includes(k)){ prefs.mcDone=[...(prefs.mcDone||[]),k].slice(-40); savePrefs(); }
   try{
     if(share && navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:`${nm} · ${st.n===1?'1 month':st.n+' months'}`});
@@ -3659,7 +3662,7 @@ document.addEventListener('click', async ev=>{
   else if(a==='monthCardShare'){ await monthCardOut(true); }
   else if(a==='monthCardSave'){ await monthCardOut(false); }
   else if(a==='askTab'){ state.askTab=t.dataset.t; renderAsk(); document.querySelector('.askpage')?.scrollIntoView({block:'start'}); }
-  else if(a==='askFaq'){ const f=ASK_FAQ.find(x=>x.id===t.dataset.id); if(!f) return; if(!document.getElementById('askLog')){ state.view='ask'; render(); } const k=ASK_TOP.indexOf(f.id), q=(k>=0&&askSuggestions()[k])||f.q; state.ask.push({kind:'me',text:q},{kind:'faq',f,q}); ahAdd({q,faq:true}); renderAsk(); }
+  else if(a==='askFaq'){ const f=ASK_FAQ.find(x=>x.id===t.dataset.id); if(!f) return; if(!document.getElementById('askLog')){ state.view='ask'; render(); } const k=ASK_TOP.indexOf(f.id), q=(k>=0&&askSuggestions()[k])||f.q; state.ask.push({kind:'me',text:q},{kind:'faq',f,q}); ahAdd({q,faq:true}); countEvent('ask','faq'); renderAsk(); }
   else if(a==='askMic'){ askMic(); }
   else if(a==='askHist'){ const h=ahLoad()[+t.dataset.i]; if(!h) return; if(h.a){ state.ask.push({kind:'me',text:h.q},{kind:'ai',text:h.a,q:h.q,used:h.used,saved:h.at}); renderAsk(); } else askSend(h.q); }
   else if(a==='askHistClear'){ try{ localStorage.removeItem(AH_KEY()); }catch(e){} renderAsk(); }
@@ -3707,7 +3710,7 @@ document.addEventListener('click', async ev=>{
   else if(a==='askReset'){ state.ask=[]; state.askTab='home'; renderAsk(); window.scrollTo(0,0); }
   else if(a==='sumRange'){ openShareSummary(+t.dataset.from); }
   else if(a==='copySum'){ const el=document.getElementById('sumTxt'), v=el?.value||''; try{ await navigator.clipboard.writeText(v); toast('Summary copied'); }catch(err){ el&&el.select(); } }
-  else if(a==='shareText'){ const v=t.dataset.src?(document.getElementById(t.dataset.src)?.value||''):(t.dataset.text||''); try{ if(navigator.share){ await navigator.share({text:v}); return; } }catch(err){ if(err&&err.name==='AbortError') return; } try{ await navigator.clipboard.writeText(v); toast('Summary copied'); }catch(err){ openModal(`<h3>Share summary</h3><div class="form"><label class="field"><span>Select and copy</span><textarea id="copyBox" readonly>${esc(v)}</textarea></label><div class="actions"><div class="r"><button type="button" class="btn primary" data-close="1">Done</button></div></div></div>`); const b=document.getElementById('copyBox'); b.focus(); b.select(); } }
+  else if(a==='shareText'){ const v=t.dataset.src?(document.getElementById(t.dataset.src)?.value||''):(t.dataset.text||''); if(t.dataset.src==='sumTxt') countEvent('summary_shared'); try{ if(navigator.share){ await navigator.share({text:v}); return; } }catch(err){ if(err&&err.name==='AbortError') return; } try{ await navigator.clipboard.writeText(v); toast('Summary copied'); }catch(err){ openModal(`<h3>Share summary</h3><div class="form"><label class="field"><span>Select and copy</span><textarea id="copyBox" readonly>${esc(v)}</textarea></label><div class="actions"><div class="r"><button type="button" class="btn primary" data-close="1">Done</button></div></div></div>`); const b=document.getElementById('copyBox'); b.focus(); b.select(); } }
   else if(a==='copyText'){ const v=t.dataset.text||''; try{ await navigator.clipboard.writeText(v); toast('Appointment details copied'); }catch(err){ openModal(`<h3 style="--c:var(--health)">Appointment details</h3><div class="form"><label class="field"><span>Select and copy</span><textarea id="copyBox" readonly>${esc(v)}</textarea></label><div class="actions"><div class="r"><button type="button" class="btn primary" data-close="1">Done</button></div></div></div>`); const b=document.getElementById('copyBox'); b.focus(); b.select(); } }
   else if(a==='backup') exportBackup();
   else if(a==='doImport') doImport();
@@ -3914,6 +3917,7 @@ document.addEventListener('submit', async ev=>{
     const UNCONF='Confirm your email first. Open the link we sent you (check spam too).';
     const res = mode==='up' ? await sb.auth.signUp({email,password,options:{emailRedirectTo:resetUrl()}}) : await sb.auth.signInWithPassword({email,password});
     const err=res.error, msg=err?.message||'';
+    if(mode==='up'&&!err) countEvent('signup',NATIVE?'android':'web');
     if(err){
       st.textContent = /invalid login credentials/i.test(msg) ? 'Wrong email or password. New here? Choose Create account.'
         : /already registered|already exists/i.test(msg) ? 'That email already has an account. Choose I have an account.'
@@ -4154,7 +4158,7 @@ async function makeInvite(){
   if((radio('invrole')||'parent')!=='viewer' && members.filter(m=>m.role!=='viewer').length>=2 && needPremium('family')) return;
   const role=radio('invrole')||'parent', out=document.getElementById('inviteOut');
   try{
-    const code=must(await sb.rpc('create_invite',{p_baby:baby.id,p_role:role}));
+    const code=must(await sb.rpc('create_invite',{p_baby:baby.id,p_role:role})); countEvent('invite_created',role);
     const link=`${location.origin}${location.pathname}?join=${code}`;
     out.innerHTML=`<div class="invite"><span class="label">Invite code${role==='viewer'?' · view only':''}</span><span class="code">${esc(code)}</span>
       <span class="note">Send this link or code to your coparent. It works once and expires in 7 days.</span>
@@ -4213,8 +4217,32 @@ function bootFromCache(){
     bootCached=true; return true;
   }catch(e){ return false; }
 }
+
+document.addEventListener('click',ev=>{ const c=ev.target.closest&&ev.target.closest('[data-count]'); if(c) countEvent(c.dataset.count); },true);
+/* ---------- anonymous daily counts (migrations/007): totals only, no cookies, no IDs ---------- */
+function countEvent(ev,key=''){
+  try{
+    if(!sb || navigator.doNotTrack==='1' || navigator.globalPrivacyControl===true) return;
+    sb.rpc('count_event',{p_event:ev,p_key:String(key||'').toLowerCase().slice(0,32)}).then(()=>{},()=>{});
+  }catch(e){}
+}
+function countOnce(ev,key=''){   // at most once per app session
+  try{ const k='bn.c.'+ev+'.'+key; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+  countEvent(ev,key);
+}
+function visitSource(){
+  try{
+    const u=new URL(location.href), utm=(u.searchParams.get('utm_source')||u.searchParams.get('ref')||'').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,24);
+    if(utm) return 'utm:'+utm;
+    const r=document.referrer?new URL(document.referrer).hostname:''; if(!r) return 'direct';
+    if(r.endsWith('babynou.com')) return 'internal';
+    const m=[['google','google'],['bing','bing'],['duckduckgo','duckduckgo'],['yahoo','yahoo'],['facebook','facebook'],['fb.','facebook'],['instagram','instagram'],['whatsapp','whatsapp'],['tiktok','tiktok'],['reddit','reddit'],['pinterest','pinterest'],['t.co','x'],['twitter','x'],['x.com','x'],['linkedin','linkedin'],['play.google','play'],['android-app','android']].find(([k])=>r.includes(k));
+    return m?m[1]:'other';
+  }catch(e){ return 'other'; }
+}
 function boot(){
   captureJoin();
+  setTimeout(()=>{ countOnce('app_open',NATIVE?'android':'web'); countOnce('lang',curLang()); if(NATIVE) countOnce('version',APP_VERSION); },1500);
   if(!bootFromCache()) showSample(); render();
   if(sb){ startAuth(); return; }
   if(cloudWanted){ state.syncError=true; render(); return; }

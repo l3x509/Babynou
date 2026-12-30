@@ -173,6 +173,8 @@ If you set up Supabase before November 1, 2026, run the migrations you haven't r
 
 **Usage counts (private, no tracking):** run `migrations/006-usage-counts.sql` once. Then, any time, in the SQL Editor: `select * from usage_counts;` for the totals (sign-ups, sign-up to first log, active families today and this week, shared logs, invites accepted, families still active after week 1, Ask use, Premium accounts) and `select * from usage_by_day;` for the last 30 days. Only you can read them; the app and its users can't.
 
+**Daily counts (private, anonymous):** run `migrations/007-daily-counts.sql` once. The website and app then add to anonymous daily totals (homepage visits and where they came from, Start free and Play button taps, app opens by platform, language and version, sign-ups, first entries, Ask questions, shared summaries, month cards, invites). No cookies, IPs or IDs; browsers with Do Not Track or Global Privacy Control are skipped. Read them with `select * from counts_summary;` (7 days, 30 days, all time) or `select * from counts_by_day;`.
+
 ## Android app
 
 The Google Play app is the same web app packaged with Capacitor, following the same setup as Paskle. Build steps, store listing text and graphics are in `android-app/`.
