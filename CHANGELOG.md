@@ -2,7 +2,19 @@
 
 The website (babynou.com) updates on every push. The Android app only gets these changes when a new build is uploaded to Play.
 
-## Next Android update (versionCode 2, versionName 1.1)
+## Next Android update (versionCode 4, versionName 1.2)
+
+- **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
+
+**Planned for 1.2:**
+
+
+- Turn on "Continue with Google" (already built): Google Cloud OAuth consent screen + Web client + two Android clients for `com.babynou.app` (upload key SHA-1 and Play App signing key SHA-1), Supabase Google provider, then `googleWebClientId` in config.js and a new build. Steps: README → Sign in with Google.
+- Premium payments (Play subscription + RevenueCat), with an in-app heads-up before features become paid.
+
+## Released
+
+### 1.1 (versionCode 3), sent to Play for review December 30, 2026
 
 Changes since the 1.0 build:
 
@@ -57,8 +69,6 @@ Changes since the 1.0 build:
 
 - **New logo** (parent and baby in a heart): app icon (launcher, round and adaptive icons), splash screen, Play icon and feature graphic, website favicon, home-screen icons and link preview image. The original artwork is in `store-assets/logo-source.png`.
 
-- **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
-
 **Release notes for Play** (≤ 500 characters, update as items are added):
 
 > • New Ask: topics with more trusted answers, and your recent questions saved.
@@ -71,12 +81,6 @@ Changes since the 1.0 build:
 
 **To release:** `git pull`, then in `android-app`: `npm run sync`. `versionCode` 4 / `versionName` 1.1 are already set (2 and 3 were used by earlier uploads) in `android/app/build.gradle`. Build the signed bundle with the same keystore, upload to Production, paste the notes, then move this section under "Released" with the date.
 
-## Planned for 1.2
-
-- Turn on "Continue with Google" (already built): Google Cloud OAuth consent screen + Web client + two Android clients for `com.babynou.app` (upload key SHA-1 and Play App signing key SHA-1), Supabase Google provider, then `googleWebClientId` in config.js and a new build. Steps: README → Sign in with Google.
-- Premium payments (Play subscription + RevenueCat), with an in-app heads-up before features become paid.
-
-## Released
 
 ### 1.0 (versionCode 1), submitted to Play November 28, 2026
 

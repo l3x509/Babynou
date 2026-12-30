@@ -849,7 +849,7 @@ tr:last-child td{border-bottom:0}
 "use strict";
 /* Old switch, unused. Premium is controlled by premiumOpen in config.js and by RevenueCat. */
 const CONFIG={payments:false};
-const APP_VERSION="1.1";  /* keep equal to versionName in android-app/android/app/build.gradle */
+const APP_VERSION="1.2";  /* keep equal to versionName in android-app/android/app/build.gradle */
 /* Running inside the Android app? The app build adds vendor/capacitor.js, which registers the native plugins. */
 const NATIVE=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
 const capPlugin=n=>{try{return NATIVE&&window.capacitorExports?window.capacitorExports.registerPlugin(n):null}catch(e){return null}};
