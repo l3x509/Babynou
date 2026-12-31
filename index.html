@@ -620,7 +620,7 @@ html[data-night] .btn{min-height:44px}html[data-night] .lt{min-height:84px}html[
 [data-night] .rnow.rnph::before{filter:blur(14px) brightness(.55)}
 @media (prefers-contrast:more){.rnow.rnph::before,.rnow.rnph::after{display:none}}
 .mcban{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px}.mcban>div{flex:1 1 190px;min-width:0;display:flex;flex-direction:column}.mcban .mcbtn{flex:0 0 auto;flex-direction:row;gap:6px;align-items:center;margin-left:auto}
-.mcb{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.mcbadge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
 .mcph{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.mcpt{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;padding:0;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font:inherit;font-size:11px;text-align:center}
 .mcpt img{width:100%;height:100%;object-fit:cover}.mcpt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .mcprev{position:relative;margin:6px 0}.mcprev img{width:100%;border-radius:16px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.12);min-height:120px;background:var(--bg)}.mcprev .sub{position:absolute;inset:auto 0 45% 0;text-align:center}
@@ -2525,7 +2525,7 @@ function monthCardDue(){
 }
 function monthCardBanner(){
   const n=monthCardDue(); if(!n) return ''; const nm=esc(state.profile?.name||'Your baby');
-  return `<div class="panel mcban"><span class="mcb">${n}</span><div><b>${nm} is ${n===1?'1 month':n+' months'} old!</b><span class="sub">Make a card with a photo and the month in numbers.</span></div><div class="mcbtn"><button type="button" class="btn primary sm" data-act="monthCard" data-n="${n}">Make card</button><button type="button" class="btn ghost sm" data-act="monthCardSkip" data-n="${n}" aria-label="Not now">${svg('x','width="16" height="16"')}</button></div></div>`;
+  return `<div class="panel mcban"><span class="mcbadge">${n}</span><div><b>${nm} is ${n===1?'1 month':n+' months'} old!</b><span class="sub">Make a card with a photo and the month in numbers.</span></div><div class="mcbtn"><button type="button" class="btn primary sm" data-act="monthCard" data-n="${n}">Make card</button><button type="button" class="btn ghost sm" data-act="monthCardSkip" data-n="${n}" aria-label="Not now">${svg('x','width="16" height="16"')}</button></div></div>`;
 }
 let mcState=null;   // {n, src, blob}
 function monthCardPhotos(n){
