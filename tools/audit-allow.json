@@ -1,0 +1,5 @@
+{
+  "_why": "Intentional exceptions to tools/audit.mjs. Add a name only after checking it isn't a real problem.",
+  "css-split": [".lt"],
+  "unused-handler": ["teethToggle", "editSums"]
+}

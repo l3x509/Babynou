@@ -175,6 +175,23 @@ If you set up Supabase before November 1, 2026, run the migrations you haven't r
 
 **Daily counts (private, anonymous):** run `migrations/007-daily-counts.sql` once. The website and app then add to anonymous daily totals (homepage visits and where they came from, Start free and Play button taps, app opens by platform, language and version, sign-ups, first entries, Ask questions, shared summaries, month cards, invites). No cookies, IPs or IDs; browsers with Do Not Track or Global Privacy Control are skipped. Read them with `select * from counts_summary;` (7 days, 30 days, all time) or `select * from counts_by_day;`.
 
+## Checks (run before every push)
+
+Two automatic checks guard against the bugs a single-file app is prone to. GitHub runs both on every push (the **Actions** tab; a red ✗ next to a commit means something broke, and the screenshots are attached to the failed run).
+
+- `node tools/audit.mjs`: reads `index.html` without running it and fails on
+  - **css-shadow / css-clash**: one class name styled for two different things (how the Trends numbers ended up squeezed into the month-card badge),
+  - **dup-function / dup-const**: something declared twice, where the second silently replaces the first,
+  - **no-handler**: a button whose `data-act` nothing handles,
+  - **i18n-clash**: the same English text translated twice in different ways,
+  - **js-syntax**: the script doesn't parse.
+  It also warns about styles nothing uses. Intentional exceptions go in `tools/audit-allow.json`.
+- `node tests/smoke.mjs` (needs Playwright, see below): opens every tab and every Settings section with a full sample log at 320, 360 and 390 px wide, light and dark, English and French, and fails on JavaScript errors, sideways scrolling, or text squeezed into a box too narrow for it. Screenshots of every screen land in `tests/shots/`.
+
+To run both locally: `npm i --no-save playwright@1 && npx playwright install chromium`, then `node tools/audit.mjs && node tests/smoke.mjs`. (There is deliberately no package.json at the root, so Hostinger never tries to build the site.)
+
+**Naming rule that prevents most style clashes:** give a new component its own class prefix and never style a bare, short class (`.mcb`, `.rs`, `.nm`) that another component already uses. The audit enforces this.
+
 ## Android app
 
 The Google Play app is the same web app packaged with Capacitor, following the same setup as Paskle. Build steps, store listing text and graphics are in `android-app/`.

@@ -1,0 +1,27 @@
+# Runs on every push and pull request. A red ✗ next to a commit on GitHub means something broke.
+name: Check the app
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Code audit (style clashes, duplicate functions, dead buttons, translations)
+        run: node tools/audit.mjs
+      - name: Install the test browser
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Screen smoke test (every screen, phone sizes, light/dark, English/French)
+        run: node tests/smoke.mjs
+      - name: Keep the screenshots when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tests/shots/
+          retention-days: 7

@@ -6,6 +6,15 @@ The website (babynou.com) updates on every push. The Android app only gets these
 
 - **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
 
+- Fix: Trends cards squeezed their big numbers into a small red circle (a style name clash with the new month-card badge).
+- Fix: checkup due dates could land a day early. A second `addMonths` (added for month cards) had replaced the original.
+- Fix: the "+ Temperature", "+ Medicine" add buttons on Health used the homepage's big-button style.
+- Fix: on small phones, Right now rows (Diaper, Sleep) and the WHO percentile rows squeezed their text into a narrow column; Settings → Home screen tile names were squeezed in French.
+- Fix: French showed "2 dirty, last 6h ago" untranslated on Home; now "· last dirty 6h ago", translated.
+- Fix: six words had two conflicting translations (Soft, None, Not now, feeds, Allow, Milk by bottle); the photo blur choices now read No blur / Light blur / Strong blur.
+- Removed 51 unused style rules.
+- New automatic checks: `tools/audit.mjs` and `tests/smoke.mjs`, run by GitHub on every push.
+
 **Planned for 1.2:**
 
 
