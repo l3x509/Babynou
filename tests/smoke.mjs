@@ -43,6 +43,7 @@ function seed() {
   E.push({ id: 'g1', type: 'growth', start: now - 30 * D, weight: 3.9, length: 53, head: 36 });
   E.push({ id: 'g2', type: 'growth', start: now - 5 * D, weight: 4.9, length: 57, head: 38 });
   E.push({ id: 't1', type: 'temp', start: now - 2 * D, temp: 37.4 });
+  E.push({ id: 'sx', type: 'sleep', start: now - 30 * D, end: now - 30 * D + 21.4 * H }); // a probable slip: By the numbers should flag it
   E.push({ id: 'p1', type: 'pump', start: now - 1 * D, amount: 120 });
   E.push({ id: 'n1', type: 'note', start: now - 3 * H, text: 'Dark green poop, otherwise happy.' });
   return JSON.stringify({ app: 'nestling', version: 1, profile: { name: 'Riyah', birth: b, sex: 'f', units: 'imperial' }, entries: E, teeth: {} });

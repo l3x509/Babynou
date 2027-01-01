@@ -4,6 +4,7 @@ The website (babynou.com) updates on every push. The Android app only gets these
 
 ## Next Android update (versionCode 4, versionName 1.2)
 
+- By the numbers: sleeps over 14 hours (usually a timer left running) are left out of the sleep total and the longest-sleep record, with a note and a button to open each one and fix it.
 - **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
 
 - Fix: Trends cards squeezed their big numbers into a small red circle (a style name clash with the new month-card badge).
