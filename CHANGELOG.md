@@ -4,6 +4,7 @@ The website (babynou.com) updates on every push. The Android app only gets these
 
 ## Next Android update (versionCode 4, versionName 1.2)
 
+- Web: the signed-out homepage now shows the Get it on Google Play button (`playUrl` set in config.js).
 - By the numbers: sleeps over 14 hours (usually a timer left running) are left out of the sleep total and the longest-sleep record, with a note and a button to open each one and fix it.
 - **Anonymous daily counts** (migrations/007): homepage visits by source, Start free / Play taps, app opens (web/android), language, app version, sign-ups, first entries, Ask (built-in vs AI), shared summaries, month cards, invites. Totals only, stored in your Supabase; no cookies, IPs or IDs; Do Not Track / Global Privacy Control respected. Privacy policy updated. APP_VERSION set to 1.1.
 
@@ -24,7 +25,7 @@ The website (babynou.com) updates on every push. The Android app only gets these
 
 ## Released
 
-### 1.1 (versionCode 3), sent to Play for review December 30, 2026
+### 1.1 (versionCode 3), sent to Play for review December 30, 2026; live on Google Play January 1, 2027
 
 Changes since the 1.0 build:
 

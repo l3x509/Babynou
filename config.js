@@ -29,8 +29,7 @@ window.NESTLING_CONFIG = {
   googleWebClientId: "",
   // Launch: every feature is free. Set to false (and fill in rcAndroidKey) when Premium goes on sale.
   premiumOpen: true,
-  // Play Store page, shown as a button to signed-out web visitors. Fill in once the app is live:
-  // "https://play.google.com/store/apps/details?id=com.babynou.app"
-  playUrl: "",
+  // Play Store page, shown as a button to signed-out web visitors (live since January 2027).
+  playUrl: "https://play.google.com/store/apps/details?id=com.babynou.app",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkamNtcnpmZHJxcXFtdmVsZGlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMzY1NjIsImV4cCI6MjEwODgxMjU2Mn0.MW68wCM-phc9kSV5-VnwPdK1FotAqnuVeceZzvwt9SY"
 };
